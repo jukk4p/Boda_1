@@ -1585,6 +1585,65 @@
   }
   .footer-credit a:hover { opacity: 1; border-color: var(--gold-light); }
 
+  /* ── ALOJAMIENTO CERCANO ─────────────────────────── */
+  .hotel-list {
+    margin: 1.35rem auto 0;
+    max-width: 390px;
+    border-top: 1px solid var(--hairline);
+    text-align: left;
+  }
+  .hotel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.15rem;
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  .hotel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    min-width: 0;
+  }
+  .hotel-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--emerald);
+    line-height: 1.25;
+  }
+  .hotel-meta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .hotel-map {
+    flex-shrink: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 2px;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .hotel-map:hover { color: var(--emerald); border-color: var(--emerald); }
+  .hotel-tip {
+    margin-top: 1rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
   /* ── MODALES ──────────────────────────────────────── */
   .modal-overlay {
     position: fixed;
@@ -1770,6 +1829,7 @@
       <li><a href="#vestimenta" onclick="toggleMenu()"><span class="diamond"></span>Vestimenta</a></li>
       <li><a href="#recuerdos" onclick="toggleMenu()"><span class="diamond"></span>Recuerdos</a></li>
       <li><a href="#lista" onclick="toggleMenu()"><span class="diamond"></span>Regalos</a></li>
+      <li><a href="#alojamiento" onclick="toggleMenu()"><span class="diamond"></span>Alojamiento</a></li>
       <li><a href="#confirmar" onclick="toggleMenu()"><span class="diamond"></span>Confirmar Asistencia</a></li>
       <li><a href="#alergias" onclick="toggleMenu()"><span class="diamond"></span>Alergias</a></li>
     </ul>
@@ -2058,6 +2118,44 @@
 
     <div class="stacked-divider" aria-hidden="true"></div>
 
+    <!-- Alojamiento -->
+    <div id="alojamiento">
+      <div class="section-header" style="margin-bottom:1.1rem;">
+        <p class="section-tag">Si Vienes de Fuera</p>
+        <h2 class="section-title">Alojamiento Cercano</h2>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+      </div>
+      <p class="editorial-copy">
+        Para quienes os desplazáis desde fuera de Sevilla, os dejamos algunas opciones muy próximas a Hacienda El Triunfo:
+      </p>
+      <div class="hotel-list">
+        <div class="hotel-row">
+          <div class="hotel-info">
+            <span class="hotel-name">Hotel Nuevo Espartinas</span>
+            <span class="hotel-meta">Espartinas · ~5 min en coche</span>
+          </div>
+          <a class="hotel-map" href="https://maps.google.com/?q=Hotel+Nuevo+Espartinas+Sevilla" target="_blank" rel="noopener noreferrer">Ver mapa →</a>
+        </div>
+        <div class="hotel-row">
+          <div class="hotel-info">
+            <span class="hotel-name">B&amp;B Hotel Sevilla Bormujos</span>
+            <span class="hotel-meta">Bormujos · ~8 min en coche</span>
+          </div>
+          <a class="hotel-map" href="https://maps.google.com/?q=B%26B+Hotel+Sevilla+Bormujos" target="_blank" rel="noopener noreferrer">Ver mapa →</a>
+        </div>
+        <div class="hotel-row">
+          <div class="hotel-info">
+            <span class="hotel-name">Hotel Vértice Sevilla Aljarafe</span>
+            <span class="hotel-meta">Bormujos · ~10 min en coche</span>
+          </div>
+          <a class="hotel-map" href="https://maps.google.com/?q=Hotel+Vertice+Sevilla+Aljarafe+Bormujos" target="_blank" rel="noopener noreferrer">Ver mapa →</a>
+        </div>
+      </div>
+      <p class="hotel-tip">Al celebrarse en pleno verano, os recomendamos reservar con antelación.</p>
+    </div>
+
+    <div class="stacked-divider" aria-hidden="true"></div>
+
     <!-- Solo Adultos -->
     <div class="adults-note">
       <p class="section-tag">Celebración Solo Adultos</p>
@@ -2107,6 +2205,10 @@
           <input type="number" id="rsvp-acompanantes" class="form-input" min="0" max="10" value="0">
         </div>
         <div id="rsvp-companions-container"></div>
+        <div class="form-field" id="rsvp-cancion-field">
+          <label class="form-label" for="rsvp-cancion">¿Qué canción no puede faltar en la fiesta? <span style="opacity:0.65; font-weight:400; text-transform:none; letter-spacing:0;">(opcional)</span></label>
+          <input type="text" id="rsvp-cancion" name="cancion" class="form-input" maxlength="140" placeholder="Ej. Mi Gran Noche — Raphael">
+        </div>
         <button type="submit" class="form-submit-btn" id="rsvp-submit-btn">Confirmar Asistencia</button>
         <p class="form-status" id="rsvp-status" aria-live="polite"></p>
       </form>
@@ -2234,7 +2336,7 @@
 
 <script src="js/qrcode.js"></script>
 <script src="js/upload.js?v=3"></script>
-<script src="js/forms.js?v=2"></script>
+<script src="js/forms.js?v=3"></script>
 <script>
   // ── PANTALLA DE APERTURA ───────────────────────────
   let invitationOpened = false;
