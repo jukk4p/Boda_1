@@ -24,10 +24,10 @@
     --emerald-deep:  #10241b;
     --gold:          #c59b57;
     --gold-light:    #e2c896;
-    --gold-dark:     #8f6a2e;
+    --gold-dark:     #7a5922;
     --ink:           #221e19;
     --body:          #4a433a;
-    --muted:         #766d62;
+    --muted:         #5f574d;
     --hairline:      rgba(197, 155, 87, 0.40);
     --hairline-soft: rgba(197, 155, 87, 0.22);
     --shadow-soft:   0 14px 30px rgba(16, 36, 27, 0.09);
@@ -1699,19 +1699,27 @@
   }
   .footer-credit {
     display: block;
-    margin-top: 0.45rem;
-    font-size: 0.54rem;
-    letter-spacing: 0.16em;
-    opacity: 0.65;
+    margin-top: 0.55rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.86rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: rgba(226, 200, 150, 0.82);
+    opacity: 1;
   }
   .footer-credit a {
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     color: var(--gold-light);
     text-decoration: none;
-    border-bottom: 1px solid rgba(226, 200, 150, 0.35);
+    border-bottom: 1px solid rgba(226, 200, 150, 0.28);
     padding-bottom: 1px;
-    transition: opacity 0.2s ease, border-color 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .footer-credit a:hover { opacity: 1; border-color: var(--gold-light); }
+  .footer-credit a:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.7); }
 
   /* ── ALOJAMIENTO CERCANO ─────────────────────────── */
   .hotel-list {
@@ -1875,6 +1883,177 @@
     }
     .gold-dust, .botanical-drift { display: none !important; }
     .gate.closed { opacity: 0 !important; visibility: hidden !important; }
+  }
+
+  /* ══ ACCESIBILIDAD, CONTRASTE Y FLUJO MÓVIL ══ */
+  [hidden] { display: none !important; }
+
+  /* 1. Barra superior con degradado suave (sin border-bottom) y área táctil 44×44 */
+  .topbar {
+    background: linear-gradient(180deg, rgba(251, 248, 242, 0.90) 0%, rgba(251, 248, 242, 0) 100%);
+    padding: 0.75rem 1.1rem 1.4rem;
+  }
+  .music-badge {
+    min-height: 44px;
+    padding: 0.5rem 1.05rem 0.5rem 0.85rem;
+    font-size: 0.72rem;
+  }
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* 2. Legibilidad en móvil / exterior (mínimo ~12px en etiquetas funcionales) */
+  .gate-kicker,
+  .gate-sub,
+  .letter-kicker,
+  .letter-date,
+  .hero-kicker,
+  .section-tag,
+  .detail-title,
+  .cd-lbl,
+  .chapter-tag,
+  .hotel-meta,
+  .footer-colophon {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+  .hero-date,
+  .btn-editorial,
+  .btn-outline-gold,
+  .btn-outline-dark,
+  .form-submit-btn,
+  .hotel-map,
+  .form-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.11em;
+  }
+  .btn-editorial,
+  .btn-outline-gold,
+  .btn-outline-dark,
+  .form-submit-btn {
+    min-height: 44px;
+  }
+
+  /* 3. Áreas táctiles generosas en enlaces secundarios */
+  .hotel-map {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.15rem;
+    border-bottom: none;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline);
+    text-underline-offset: 4px;
+  }
+  .hotel-map:hover { text-decoration-color: var(--emerald); }
+  .wa-inline-links {
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .wa-inline-links a {
+    display: inline-block;
+    padding: 0.45rem 0.25rem;
+  }
+
+  /* 4. Foco visible y feedback táctil :active */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 3px;
+  }
+  .plate-emerald :is(button, a):focus-visible,
+  .gate :is(button, a):focus-visible,
+  .nav-drawer :is(button, a):focus-visible {
+    outline-color: var(--gold-light);
+  }
+  .btn-editorial:active,
+  .btn-outline-gold:active,
+  .btn-outline-dark:active,
+  .form-submit-btn:active,
+  .music-badge:active,
+  .menu-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* 5. Atajo directo a RSVP desde la lámina esmeralda */
+  .btn-link-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 0.55rem;
+    padding: 0.35rem 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(226, 200, 150, 0.42);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-link-gold:hover { color: #ffffff; border-color: #ffffff; }
+
+  /* 6. Contexto práctico de verano en vestimenta */
+  .vestimenta-context {
+    margin: 0.75rem auto 0;
+    max-width: 300px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* 7. Estado compacto pre-boda para Recuerdos / QR */
+  .qr-upcoming-card {
+    max-width: 340px;
+    margin: 1.2rem auto 1.25rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--linen);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-align: left;
+    color: var(--body);
+  }
+  .qr-upcoming-card svg {
+    flex-shrink: 0;
+    color: var(--gold-dark);
+    margin-top: 2px;
+  }
+  .qr-upcoming-card strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 0.2rem;
+  }
+  .qr-upcoming-card span {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    color: var(--body);
+  }
+
+  /* 8. Aviso Solo Adultos destacado justo antes de RSVP */
+  .adults-note {
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 1.15rem;
+    background: var(--linen);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
   }
 </style>
 </head>
@@ -2086,6 +2265,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         Añadir a mi Calendario
       </button>
+      <div><a class="btn-link-gold" href="#confirmar">Confirmar asistencia ↓</a></div>
     </section>
   </div>
 
@@ -2257,6 +2437,7 @@
     </div>
 
     <div class="vestimenta-tag">Etiqueta · Elegante</div>
+    <p class="vestimenta-context">Ceremonia y cena al aire libre · noche de verano en Sevilla</p>
 
     <div class="dress-art">
       <img src="img/pro_dress_code.png" loading="lazy" decoding="async" alt="Ilustración acuarela de vestido verde y esmoquin">
@@ -2278,6 +2459,14 @@
       <p class="editorial-copy">
         Queremos revivir este día único a través de tu mirada. El día de la boda, escanea el código o pulsa el botón para subir tus fotos y vídeos al momento.
       </p>
+
+      <div class="qr-upcoming-card" id="qr-upcoming-card" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div>
+          <strong>Disponible el 31 de julio de 2027</strong>
+          <span>El día de la boda aparecerá aquí el código QR y el botón para subir tus fotos y vídeos al momento.</span>
+        </div>
+      </div>
 
       <div class="qr-wrap" id="qr-wrap">
         <div id="qr-canvas" role="img" aria-label="Código QR para subir tus fotos y vídeos"></div>
@@ -2478,7 +2667,7 @@
   </footer>
   <div class="footer-colophon">
     <span>¡Os esperamos! · 31 de julio de 2027 · Sevilla</span>
-    <span class="footer-credit">Invitación creada con <a href="https://vengaqr.es/invitaciones/" target="_blank" rel="noopener noreferrer">VengaQR</a></span>
+    <span class="footer-credit">Diseñada por <a href="https://vengaqr.es/invitaciones/" target="_blank" rel="noopener noreferrer">VengaQR</a></span>
   </div>
 
 </div>
@@ -2795,13 +2984,14 @@
   const uploadActive = Date.now() >= new Date('2027-07-31T00:00:00+02:00').getTime();
   (function () {
     const qrWrap = document.getElementById('qr-wrap');
+    const qrUpcoming = document.getElementById('qr-upcoming-card');
     const btn = document.getElementById('upload-btn');
     const btnLabel = document.getElementById('upload-btn-label');
     const galleryLink = document.getElementById('gallery-link');
     if (!uploadActive) {
-      if (qrWrap) qrWrap.classList.add('is-locked');
-      if (btn) btn.classList.add('is-disabled');
-      if (btnLabel) btnLabel.textContent = 'Disponible el día de la boda';
+      if (qrUpcoming) qrUpcoming.hidden = false;
+      if (qrWrap) qrWrap.hidden = true;
+      if (btn) btn.hidden = true;
       if (galleryLink) galleryLink.classList.add('is-disabled');
     }
   })();
