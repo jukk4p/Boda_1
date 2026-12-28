@@ -51,21 +51,14 @@ function initRsvpForm({ formId, statusId, submitBtnId, companionsInputId, compan
   const submitBtn = document.getElementById(submitBtnId);
   const companionsInput = document.getElementById(companionsInputId);
   const companionsContainer = document.getElementById(companionsContainerId);
-  const cancionInput = form.querySelector('[name="cancion"]');
-  const cancionField = cancionInput ? cancionInput.closest('.form-field') : null;
 
   function renderCompanionFields() {
     const asisteRadio = form.querySelector('input[name="asiste"]:checked');
     const asiste = asisteRadio ? asisteRadio.value === 'si' : false;
     companionsInput.closest('.form-field').style.display = asiste ? '' : 'none';
-    if (cancionField) cancionField.style.display = asiste ? '' : 'none';
     const prevValues = Array.from(companionsContainer.querySelectorAll('.companion-name-input')).map(i => i.value);
     companionsContainer.innerHTML = '';
-    if (!asiste) {
-      companionsInput.value = '0';
-      if (cancionInput) cancionInput.value = '';
-      return;
-    }
+    if (!asiste) { companionsInput.value = '0'; return; }
 
     const count = Math.max(0, Math.min(10, parseInt(companionsInput.value, 10) || 0));
     for (let i = 0; i < count; i++) {
@@ -113,8 +106,7 @@ function initRsvpForm({ formId, statusId, submitBtnId, companionsInputId, compan
       const nombresAcompanantes = Array.from(companionsContainer.querySelectorAll('.companion-name-input'))
         .map(i => i.value.trim())
         .filter(Boolean);
-      const cancion = asiste && cancionInput ? cancionInput.value.trim() : '';
-      return { nombre, asiste, acompanantes, nombres_acompanantes: nombresAcompanantes, cancion };
+      return { nombre, asiste, acompanantes, nombres_acompanantes: nombresAcompanantes };
     },
     successMessage: (payload) => payload.asiste
       ? '¡Gracias por confirmar! Qué ilusión contar contigo.'

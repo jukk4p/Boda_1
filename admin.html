@@ -967,8 +967,7 @@
       const bodyHtml = entry.asiste
         ? `<div class="record-body"><span class="label">Acompañantes:</span> ${escapeHtml(entry.acompanantes ?? 0)}` +
           ((entry.nombres_acompanantes || []).length ? ` · ${escapeHtml((entry.nombres_acompanantes || []).join(', '))}` : '') +
-          `</div>` +
-          (entry.cancion ? `<div class="record-body"><span class="label">Canción:</span> ♪ ${escapeHtml(entry.cancion)}</div>` : '')
+          `</div>`
         : '';
       return `
         <div class="record-head">
@@ -1004,9 +1003,6 @@
           <label class="f-nombres-wrap">Nombres acompañantes (separados por coma)
             <input type="text" class="f-nombres-acomp" value="${escapeHtml((entry.nombres_acompanantes || []).join(', '))}">
           </label>
-          <label class="f-cancion-wrap">Canción sugerida
-            <input type="text" class="f-cancion" maxlength="140" value="${escapeHtml(entry.cancion || '')}">
-          </label>
         </div>
         <div class="record-actions">
           <button class="record-save-btn" type="button">Guardar</button>
@@ -1015,11 +1011,9 @@
       const asisteCheck = card.querySelector('.f-asiste');
       const acompWrap = card.querySelector('.f-acomp-wrap');
       const nombresWrap = card.querySelector('.f-nombres-wrap');
-      const cancionWrap = card.querySelector('.f-cancion-wrap');
       const syncCompanions = () => {
         acompWrap.hidden = !asisteCheck.checked;
         nombresWrap.hidden = !asisteCheck.checked;
-        cancionWrap.hidden = !asisteCheck.checked;
       };
       asisteCheck.addEventListener('change', syncCompanions);
       syncCompanions();
@@ -1038,8 +1032,7 @@
         acompanantes: asiste ? Math.max(0, parseInt(card.querySelector('.f-acomp').value, 10) || 0) : 0,
         nombres_acompanantes: asiste
           ? card.querySelector('.f-nombres-acomp').value.split(',').map((n) => n.trim()).filter(Boolean)
-          : [],
-        cancion: asiste ? card.querySelector('.f-cancion').value.trim() : ''
+          : []
       };
       saveBtn.disabled = true;
       try {
@@ -1073,7 +1066,7 @@
         if (rsvpFilter === 'yes' && !r.asiste) return false;
         if (rsvpFilter === 'no' && r.asiste) return false;
         if (!q) return true;
-        const hay = [r.nombre || '', ...(r.nombres_acompanantes || []), r.cancion || ''].join(' ').toLowerCase();
+        const hay = [r.nombre || '', ...(r.nombres_acompanantes || [])].join(' ').toLowerCase();
         return hay.includes(q);
       });
       rsvpGrid.innerHTML = '';
@@ -1271,10 +1264,9 @@
         r.asiste ? 'Sí' : 'No',
         r.asiste ? (r.acompanantes ?? 0) : 0,
         r.asiste ? (r.nombres_acompanantes || []).join(', ') : '',
-        r.asiste ? (r.cancion || '') : '',
         formatFecha(r.timestamp)
       ]);
-      downloadCsv('boda-rsvp.csv', ['Nombre', 'Asiste', 'Acompañantes', 'Nombres acompañantes', 'Canción', 'Fecha'], rows);
+      downloadCsv('boda-rsvp.csv', ['Nombre', 'Asiste', 'Acompañantes', 'Nombres acompañantes', 'Fecha'], rows);
     });
 
     document.getElementById('alergias-export-btn').addEventListener('click', () => {
