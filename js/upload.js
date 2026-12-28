@@ -1,7 +1,10 @@
 // Lógica compartida de subida de fotos/vídeos al media-service (subida directa).
 // Usada por index.html (sección #recuerdos) y subir.html (QR).
 
-const UPLOAD_URL = 'https://bodagloriayjose.ivangonzalez.cloud/upload';
+const MEDIA_ORIGIN = (typeof location !== 'undefined' && /^https?:$/i.test(location.protocol) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')
+  ? location.origin
+  : 'https://bodagloriayjose.vengaqr.es';
+const UPLOAD_URL = `${MEDIA_ORIGIN}/upload`;
 const MAX_FILE_SIZE_BYTES = 500 * 1024 * 1024;
 const ALLOWED_TYPE_PREFIXES = ['image/', 'video/'];
 // Fallback extensions for when file.type comes back empty (see M9 below).

@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Sube tus fotos y vídeos de la boda de Gloria y José">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://bodagloriayjose.vengaqr.es/subir.html">
+<meta property="og:title" content="Subir Fotos · Boda Gloria &amp; José">
+<meta property="og:description" content="Comparte con nosotros tus fotos y vídeos de la boda de Gloria y José.">
+<meta property="og:image" content="https://bodagloriayjose.vengaqr.es/img/gran-dia-1.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <title>Subir Fotos · Boda Gloria y José</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -253,9 +259,9 @@
     <a class="back-link" href="index.html?open=1">← Volver a la invitación</a>
   </div>
 
-  <script src="js/upload.js?v=2"></script>
+  <script src="js/upload.js?v=3"></script>
   <script>
-    const uploadActive = Date.now() >= new Date('2027-07-31T00:00:00').getTime();
+    const uploadActive = Date.now() >= new Date('2027-07-31T00:00:00+02:00').getTime();
     const btn = document.getElementById('upload-btn');
     const btnLabel = document.getElementById('upload-btn-label');
     if (!uploadActive) {
@@ -268,7 +274,7 @@
       labelId: 'upload-btn-label',
       statusId: 'upload-status',
       isActive: () => uploadActive,
-      lockedMessage: '¡Esta sección se activará el día de la boda (31 de julio de 2027)! Guardad vuestras fotos y compartidlas con nosotros ese día. 💍'
+      lockedMessage: '¡Esta sección se activará el día de la boda (31 de julio de 2027)! Guarda tus fotos y compártelas con nosotros ese día. 💍'
     });
 
     (function initSaveLink() {

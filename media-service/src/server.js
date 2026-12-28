@@ -37,7 +37,7 @@ const upload = multer({
   }),
   limits: { fileSize: MAX_FILE_SIZE_BYTES }
 });
-const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || 'https://bodagloriayjose.ivangonzalez.cloud/uploads';
+const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || 'https://bodagloriayjose.vengaqr.es/uploads';
 
 // Shared secret for the three admin/internal routes below (GET /unbacked,
 // POST /backed/:id, DELETE /items/:id). The Traefik rule routes these

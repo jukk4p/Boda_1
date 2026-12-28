@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Galería de fotos y vídeos de la boda de Gloria y José">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://bodagloriayjose.vengaqr.es/galeria.html">
+<meta property="og:title" content="Galería · Boda Gloria &amp; José">
+<meta property="og:description" content="Fotos y vídeos en directo de la boda de Gloria y José · 31 de julio de 2027.">
+<meta property="og:image" content="https://bodagloriayjose.vengaqr.es/img/gran-dia-1.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <title>Galería · Boda Gloria y José</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -24,6 +30,7 @@
     --mist:          #e8e0cf;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   html { overflow-x: hidden; }
   body {
     font-family: 'Montserrat', sans-serif;
@@ -459,7 +466,7 @@
       <p class="eyebrow">Gloria &amp; José · 31 Jul 2027</p>
       <h1>Nuestros Recuerdos</h1>
       <img class="floral-garland" src="img/floral-garland.png" alt="" aria-hidden="true">
-      <p class="subtitle" id="live-subtitle"><span class="live-dot" aria-hidden="true"></span>Fotos y vídeos que vais compartiendo hoy, en directo</p>
+      <p class="subtitle" id="live-subtitle"><span class="live-dot" aria-hidden="true"></span>Fotos y vídeos del gran día, en directo</p>
       <div class="header-actions">
         <a class="back-link" href="index.html?open=1">← Volver a la invitación</a>
         <a class="btn-editorial btn-editorial--sm" id="header-upload-cta" href="subir.html">
@@ -474,7 +481,7 @@
       <img class="floral-spray lock-spray-br" src="img/floral-spray.png" alt="" aria-hidden="true">
       <p class="lock-eyebrow">Próximamente</p>
       <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
-      <p>La galería se activará el día de la boda (31 de julio de 2027). ¡Vuelve entonces para ver las fotos y vídeos que vayáis compartiendo!</p>
+      <p>La galería se activará el día de la boda (31 de julio de 2027). ¡Vuelve entonces para ver las fotos y vídeos que compartamos ese día!</p>
     </div>
 
     <div class="gallery-app" id="gallery-app" hidden>
@@ -521,9 +528,9 @@
     </div>
   </div>
 
-  <script src="js/gallery.js?v=2"></script>
+  <script src="js/gallery.js?v=3"></script>
   <script>
-    const galleryActive = Date.now() >= new Date('2027-07-31T00:00:00').getTime();
+    const galleryActive = Date.now() >= new Date('2027-07-31T00:00:00+02:00').getTime();
     document.getElementById('lock-card').hidden = galleryActive;
     document.getElementById('gallery-app').hidden = !galleryActive;
     document.getElementById('live-subtitle').hidden = !galleryActive;

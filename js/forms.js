@@ -30,7 +30,7 @@ function submitJsonForm({ form, webhookUrl, statusEl, submitBtn, buildPayload, v
         signal: AbortSignal.timeout(20000)
       });
       if (!res.ok) throw new Error('respuesta no ok');
-      statusEl.textContent = successMessage;
+      statusEl.textContent = typeof successMessage === 'function' ? successMessage(payload) : successMessage;
       statusEl.classList.add('form-status--success');
       form.reset();
       if (afterReset) afterReset();
@@ -56,6 +56,7 @@ function initRsvpForm({ formId, statusId, submitBtnId, companionsInputId, compan
     const asisteRadio = form.querySelector('input[name="asiste"]:checked');
     const asiste = asisteRadio ? asisteRadio.value === 'si' : false;
     companionsInput.closest('.form-field').style.display = asiste ? '' : 'none';
+    const prevValues = Array.from(companionsContainer.querySelectorAll('.companion-name-input')).map(i => i.value);
     companionsContainer.innerHTML = '';
     if (!asiste) { companionsInput.value = '0'; return; }
 
@@ -63,10 +64,16 @@ function initRsvpForm({ formId, statusId, submitBtnId, companionsInputId, compan
     for (let i = 0; i < count; i++) {
       const wrap = document.createElement('div');
       wrap.className = 'form-field';
-      wrap.innerHTML = `
-        <label class="form-label">Nombre del acompañante ${i + 1}</label>
-        <input type="text" class="form-input companion-name-input" required>
-      `;
+      const label = document.createElement('label');
+      label.className = 'form-label';
+      label.textContent = `Nombre del acompañante ${i + 1}`;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'form-input companion-name-input';
+      input.required = true;
+      input.value = prevValues[i] || '';
+      wrap.appendChild(label);
+      wrap.appendChild(input);
       companionsContainer.appendChild(wrap);
     }
   }
@@ -101,7 +108,9 @@ function initRsvpForm({ formId, statusId, submitBtnId, companionsInputId, compan
         .filter(Boolean);
       return { nombre, asiste, acompanantes, nombres_acompanantes: nombresAcompanantes };
     },
-    successMessage: '¡Gracias por confirmar!',
+    successMessage: (payload) => payload.asiste
+      ? '¡Gracias por confirmar! Qué ilusión contar contigo.'
+      : '¡Gracias por avisarnos! Te llevaremos muy presente.',
     afterReset: renderCompanionFields
   });
 }

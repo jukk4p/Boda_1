@@ -1,7 +1,10 @@
 // Lógica de la galería en vivo: sincroniza con el listado de media-service
 // (nuestro propio servidor, sin pasar por Drive/n8n). Usada por galeria.html.
 
-const GALLERY_LIST_URL = 'https://bodagloriayjose.ivangonzalez.cloud/list';
+const MEDIA_ORIGIN = (typeof location !== 'undefined' && /^https?:$/i.test(location.protocol) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')
+  ? location.origin
+  : 'https://bodagloriayjose.vengaqr.es';
+const GALLERY_LIST_URL = `${MEDIA_ORIGIN}/list`;
 const GALLERY_POLL_INTERVAL_MS = 20000;
 const GALLERY_SKELETON_COUNT = 6;
 
