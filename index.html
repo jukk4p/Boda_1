@@ -1292,6 +1292,25 @@
     padding-right: 1.35rem;
     letter-spacing: 0.14em;
   }
+  .upload-status {
+    max-width: 316px;
+    margin: 0.9rem auto 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.45;
+    min-height: 0;
+  }
+  .upload-status:empty { display: none; }
+  .upload-status--ok { color: var(--emerald); font-style: italic; }
+  .upload-status--warn { color: var(--gold-dark); }
+  .coverage-note {
+    max-width: 310px;
+    margin: 1.1rem auto 0;
+    font-style: italic;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
 
   .adults-note {
     max-width: 310px;
@@ -1992,6 +2011,8 @@
           Ver Galería →
         </a>
       </div>
+      <p class="upload-status" id="upload-status" aria-live="polite"></p>
+      <p class="coverage-note">¿Poca cobertura en la hacienda? Haz tus fotos con calma y súbelas al llegar a casa con Wi-Fi: este enlace seguirá activo los días posteriores a la boda.</p>
     </div>
 
     <div class="stacked-divider" aria-hidden="true"></div>
@@ -2450,6 +2471,7 @@
     buttonId: 'upload-btn',
     inputId: 'upload-input',
     labelId: 'upload-btn-label',
+    statusId: 'upload-status',
     isActive: () => uploadActive,
     lockedMessage: '¡Esta sección se activará el día de la boda (31 de julio de 2027)! Guardad vuestras fotos y compartidlas con nosotros ese día. 💍'
   });

@@ -173,6 +173,46 @@
     flex-shrink: 0;
     transform: translateY(-0.04em);
   }
+  .btn-save-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.7rem;
+    padding: 0.78rem 1.25rem;
+    background: transparent;
+    color: var(--emerald);
+    border: 1px solid rgba(22, 48, 36, 0.34);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-save-link:hover { background: rgba(22, 48, 36, 0.06); border-color: var(--emerald); }
+  .btn-save-link svg { display: block; flex-shrink: 0; transform: translateY(-0.04em); }
+  .upload-status {
+    margin-top: 0.9rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+  .upload-status:empty { display: none; }
+  .upload-status--ok { color: var(--emerald); font-style: italic; }
+  .upload-status--warn { color: var(--gold-dark); }
+  .coverage-note {
+    margin-top: 1.15rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
   .back-link {
     display: inline-block;
     margin-top: 1.4rem;
@@ -204,7 +244,12 @@
       <span id="upload-btn-label">Subir Fotos y Vídeos</span>
     </button>
     <input type="file" id="upload-input" multiple accept="image/*,video/*" style="display:none">
-    <br>
+    <p class="upload-status" id="upload-status" aria-live="polite"></p>
+    <button class="btn-save-link" id="save-link-btn" type="button">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      <span id="save-link-label">Guardar enlace para subir con Wi-Fi</span>
+    </button>
+    <p class="coverage-note">¿Poca cobertura en la hacienda? Haz tus fotos con calma y súbelas al llegar a casa con Wi-Fi: este enlace seguirá activo los días posteriores a la boda.</p>
     <a class="back-link" href="index.html?open=1">← Volver a la invitación</a>
   </div>
 
@@ -221,9 +266,48 @@
       buttonId: 'upload-btn',
       inputId: 'upload-input',
       labelId: 'upload-btn-label',
+      statusId: 'upload-status',
       isActive: () => uploadActive,
       lockedMessage: '¡Esta sección se activará el día de la boda (31 de julio de 2027)! Guardad vuestras fotos y compartidlas con nosotros ese día. 💍'
     });
+
+    (function initSaveLink() {
+      const saveBtn = document.getElementById('save-link-btn');
+      const saveLabel = document.getElementById('save-link-label');
+      if (!saveBtn || !saveLabel) return;
+      const originalText = saveLabel.textContent;
+      let resetTimer = null;
+
+      function flash(msg) {
+        saveLabel.textContent = msg;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { saveLabel.textContent = originalText; }, 2500);
+      }
+
+      saveBtn.addEventListener('click', async () => {
+        const shareData = {
+          title: 'Subir Fotos · Boda Gloria & José',
+          text: 'Enlace para subir tus fotos y vídeos de la boda cuando tengas Wi-Fi:',
+          url: location.href
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(
+            () => flash('¡Enlace copiado!'),
+            () => flash('Copia la dirección del navegador')
+          );
+        } else {
+          flash('Copia la dirección del navegador');
+        }
+      });
+    })();
   </script>
 </body>
 </html>

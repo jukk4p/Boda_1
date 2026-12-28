@@ -331,15 +331,25 @@ async function uploadFileChunked(file, onProgress) {
   return { ok: false };
 }
 
-function initUploadFlow({ buttonId, inputId, labelId, isActive, lockedMessage }) {
+function initUploadFlow({ buttonId, inputId, labelId, statusId, isActive, lockedMessage }) {
   const btn = document.getElementById(buttonId);
   const input = document.getElementById(inputId);
   const btnLabel = document.getElementById(labelId);
+  const statusEl = statusId ? document.getElementById(statusId) : null;
   if (!btn || !input || !btnLabel) return;
 
   const originalLabel = btnLabel.textContent;
+  const offlineMessage = 'Parece que ahora mismo no hay cobertura. Haz tus fotos con calma y súbelas al llegar a casa con Wi-Fi usando este mismo enlace.';
   let isUploading = false;
   let resetLabelTimeoutId = null;
+
+  function setStatus(message, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = message || '';
+    statusEl.className = 'upload-status';
+    if (kind === 'ok') statusEl.classList.add('upload-status--ok');
+    if (kind === 'warn') statusEl.classList.add('upload-status--warn');
+  }
 
   function handleUploadClick() {
     if (!isActive()) {
@@ -347,6 +357,9 @@ function initUploadFlow({ buttonId, inputId, labelId, isActive, lockedMessage })
       return;
     }
     if (isUploading) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setStatus(offlineMessage, 'warn');
+    }
     input.click();
   }
 
@@ -356,6 +369,12 @@ function initUploadFlow({ buttonId, inputId, labelId, isActive, lockedMessage })
     const files = Array.from(e.target.files);
     e.target.value = '';
     if (files.length === 0) return;
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setStatus(offlineMessage, 'warn');
+    } else {
+      setStatus('', '');
+    }
 
     let okCount = 0;
     let failCount = 0;
@@ -410,6 +429,14 @@ function initUploadFlow({ buttonId, inputId, labelId, isActive, lockedMessage })
         statusText += ` — ${rejectedCount} archivo(s) no válido(s) (tipo o tamaño)`;
       }
       btnLabel.textContent = statusText;
+
+      if (failCount > 0 && okCount > 0) {
+        setStatus(`Se subieron ${okCount} archivo(s), pero ${failCount} no pudieron enviarse por falta de cobertura. Guarda el resto y súbelas con Wi-Fi en casa usando este mismo enlace.`, 'warn');
+      } else if (failCount > 0) {
+        setStatus('Parece que aquí hay poca cobertura. No pasa nada: guarda tus fotos y súbelas tranquilamente en casa con Wi-Fi usando este mismo enlace.', 'warn');
+      } else if (okCount > 0 && rejectedCount === 0) {
+        setStatus('¡Gracias! Tus recuerdos ya están guardados.', 'ok');
+      }
 
       if (resetLabelTimeoutId) clearTimeout(resetLabelTimeoutId);
       resetLabelTimeoutId = setTimeout(() => { btnLabel.textContent = originalLabel; }, 3000);
