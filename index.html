@@ -1000,22 +1000,23 @@
     margin-bottom: 0.75rem;
   }
   .hero-names {
-    font-family: 'Cinzel', serif;
-    font-size: 2.5rem;
-    font-weight: 500;
+    font-family: 'Alex Brush', cursive;
+    font-size: clamp(2.65rem, 11vw, 3.55rem);
+    font-weight: 400;
     color: var(--emerald);
-    line-height: 1.06;
-    letter-spacing: 0.02em;
-    margin-bottom: 1.9rem;
+    line-height: 1.12;
+    letter-spacing: 0;
+    white-space: nowrap;
+    margin-bottom: 1.75rem;
   }
   .hero-amp {
     font-family: 'Cinzel', serif;
     font-style: normal;
     font-weight: 400;
-    color: var(--gold);
-    font-size: 0.72em;
-    margin-right: 0.12em;
-    vertical-align: 0.04em;
+    color: var(--gold-dark);
+    font-size: 0.62em;
+    margin: 0 0.12em;
+    vertical-align: 0.08em;
   }
 
   /* Arco concéntrico perfecto: padding 8px = passe-partout uniforme con relieve 3D */
@@ -1258,22 +1259,28 @@
   }
   .chapter-row {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 1.05rem 0.25rem;
     border-bottom: 1px solid var(--hairline-soft);
   }
   .chapter-row:last-child { border-bottom: none; }
-  .chapter-main { display: flex; align-items: baseline; gap: 0.9rem; min-width: 0; }
-  .chapter-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.32rem;
-    color: var(--gold-dark);
-    min-width: 1.7rem;
+  .chapter-main { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+  .chapter-marker {
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    border: 1px solid var(--gold-dark);
+    background: transparent;
+    flex-shrink: 0;
   }
-  .chapter-row:last-child .chapter-num { color: var(--emerald); font-weight: 600; }
+  .chapter-row:last-child .chapter-marker {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    width: 6px;
+    height: 6px;
+  }
   .chapter-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.24rem;
@@ -2217,7 +2224,7 @@
 
     <img class="hero-monogram" src="img/monogram.png" alt="Monograma Gloria &amp; José">
     <p class="hero-kicker">Nuestra Boda · Sevilla</p>
-    <h1 class="hero-names">Gloria<br><span class="hero-amp">&amp;</span>José</h1>
+    <h1 class="hero-names">Gloria <span class="hero-amp">&amp;</span> José</h1>
 
     <div class="arch-frame">
       <div class="arch-inner">
@@ -2380,28 +2387,28 @@
     <div class="chapters-list">
       <div class="chapter-row">
         <div class="chapter-main">
-          <span class="chapter-num">I</span>
+          <span class="chapter-marker" aria-hidden="true"></span>
           <span class="chapter-title">Nos Conocimos</span>
         </div>
         <span class="chapter-tag">Origen</span>
       </div>
       <div class="chapter-row">
         <div class="chapter-main">
-          <span class="chapter-num">II</span>
+          <span class="chapter-marker" aria-hidden="true"></span>
           <span class="chapter-title">Nos Enamoramos</span>
         </div>
         <span class="chapter-tag">Historia</span>
       </div>
       <div class="chapter-row">
         <div class="chapter-main">
-          <span class="chapter-num">III</span>
+          <span class="chapter-marker" aria-hidden="true"></span>
           <span class="chapter-title">Construimos Hogar</span>
         </div>
         <span class="chapter-tag">Juntos</span>
       </div>
       <div class="chapter-row">
         <div class="chapter-main">
-          <span class="chapter-num">IV</span>
+          <span class="chapter-marker" aria-hidden="true"></span>
           <span class="chapter-title">¡Nos Casamos!</span>
         </div>
         <span class="chapter-tag">2027</span>
