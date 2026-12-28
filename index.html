@@ -7,24 +7,23 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <title>Invitación Digital Boda Gloria y José</title>
 <script>document.documentElement.classList.add('js');</script>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
 <style>
   :root {
-    --emerald:      #1a382b;
-    --emerald-dark: #12281e;
-    --emerald-soft: #2d5442;
-    --gold:         #c9a063;
-    --gold-light:   #e2c290;
-    --gold-dark:    #9e773b;
-    --bg-cream:     #fbf9f4;
-    --card-bg:      #fbf9f4;
-    --muted-bg:     #f4efe6;
-    --dark-text:    #231f1a;
-    --body-text:    #4a443c;
-    --muted-text:   #7a7267;
-    --border-gold:  rgba(201, 160, 99, 0.35);
-    --shadow-soft:  0 12px 32px rgba(26, 56, 43, 0.08);
-    --shadow-hover: 0 20px 48px rgba(26, 56, 43, 0.15);
+    --paper:         #fbf8f2;
+    --linen:         #f4efe4;
+    --desk:          #e6dfd2;
+    --emerald:       #163024;
+    --emerald-deep:  #10241b;
+    --gold:          #c59b57;
+    --gold-light:    #e2c896;
+    --gold-dark:     #8f6a2e;
+    --ink:           #221e19;
+    --body:          #4a433a;
+    --muted:         #766d62;
+    --hairline:      rgba(197, 155, 87, 0.40);
+    --hairline-soft: rgba(197, 155, 87, 0.22);
+    --shadow-soft:   0 14px 30px rgba(16, 36, 27, 0.09);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,1353 +31,2031 @@
   html, body { max-width: 100%; }
 
   body {
-    font-family: 'Cormorant Garamond', serif;
-    background: #ebe6da;
-    color: var(--dark-text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--desk);
+    color: var(--ink);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: var(--gold-light); color: var(--emerald-dark); }
+  ::selection { background: var(--gold-light); color: var(--emerald-deep); }
 
-  /* ── MAIN APP CONTAINER ───────────────────────────── */
+  /* ── PLIEGO CONTINUO DE PAPEL ALGODÓN ─────────────── */
   .app {
     max-width: 480px;
     margin: 0 auto;
-    background-color: var(--bg-cream);
-    background-image: url('img/leaf-border.png'), url('img/leaf-border-mirrored.png');
-    background-repeat: repeat-y, repeat-y;
-    background-position: left top, right top;
-    background-size: 60px auto, 60px auto;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 85% 42% at 50% 0%, rgba(197, 155, 87, 0.09) 0%, transparent 72%),
+      radial-gradient(ellipse 75% 35% at 50% 55%, rgba(22, 48, 36, 0.025) 0%, transparent 70%),
+      radial-gradient(ellipse 85% 35% at 50% 100%, rgba(197, 155, 87, 0.08) 0%, transparent 70%);
     position: relative;
     z-index: 1;
-    box-shadow: 0 0 80px rgba(0,0,0,0.18);
+    box-shadow: 0 0 80px rgba(16, 36, 27, 0.16);
     min-height: 100vh;
-    padding-bottom: 2rem;
+    overflow-x: clip;
   }
 
-  /* ── PROGRESS BAR ─────────────────────────────────── */
+  /* ── ACUARELAS BOTÁNICAS REALES (PNG RGBA transparente) ── */
+  .floral-spray {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    height: auto;
+    display: block;
+  }
+  .floral-garland {
+    display: block;
+    width: 100%;
+    max-width: 205px;
+    height: auto;
+    margin: 0 auto;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── LÁMINAS DE IMPRENTA ENMARCADAS (esmeralda y lino) ── */
+  .plate-wrap {
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+  .plate-emerald {
+    position: relative;
+    background-color: var(--emerald);
+    background-image:
+      radial-gradient(ellipse 75% 58% at 50% 0%, rgba(197, 155, 87, 0.16) 0%, transparent 72%);
+    color: var(--paper);
+    border: 1px solid rgba(197, 155, 87, 0.58);
+    border-radius: 4px;
+    padding: 3rem 1.4rem 2.9rem;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(16, 36, 27, 0.18);
+  }
+  .plate-emerald::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(226, 200, 150, 0.30);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .plate-emerald > * { position: relative; z-index: 1; }
+
+  .plate-linen {
+    position: relative;
+    background-color: var(--linen);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(251, 248, 242, 0.55) 0%, transparent 72%);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 2.9rem 1.55rem 2.7rem;
+    box-shadow: 0 10px 26px rgba(16, 36, 27, 0.05);
+  }
+  .plate-linen::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .plate-linen > * { position: relative; z-index: 1; }
+
+  /* ── ORNAMENTO MINIMALISTA DE FILETE DORADO ───────── */
+  .hairline-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 112px;
+    margin: 0 auto;
+  }
+  .hairline-ornament .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hairline-ornament .diamond {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .plate-emerald .hairline-ornament .line {
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .plate-emerald .hairline-ornament .diamond { background: var(--gold-light); }
+
+  /* ── BARRA DE PROGRESO ────────────────────────────── */
   .progress-bar {
-    position: fixed; top: 0; left: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--emerald-soft), var(--gold));
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
     z-index: 300;
     width: 0%;
-    transition: width .15s ease-out;
+    transition: width 0.15s ease-out;
   }
 
-  /* ── TOP FLOATING CONTROL BAR (Sin líneas de borde inferior) ═ */
+  /* ── BARRA SUPERIOR FLOTANTE (sin borde inferior) ─── */
   .topbar {
     position: fixed;
-    top: 6px; left: 0; right: 0;
+    top: 0; left: 0; right: 0;
     margin: 0 auto;
-    width: 100%; max-width: 480px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0.8rem 1.8rem;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.2rem;
     z-index: 200;
     pointer-events: none;
-    box-sizing: border-box;
   }
+
   .music-badge {
     pointer-events: auto;
-    display: flex; align-items: center; gap: 0.5rem;
-    background: rgba(251, 249, 244, 0.92);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(251, 248, 242, 0.88);
     backdrop-filter: blur(10px);
-    border: 1px solid var(--border-gold);
-    border-radius: 50px;
-    padding: 0.45rem 1rem 0.45rem 0.75rem;
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.42rem 0.95rem 0.42rem 0.78rem;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--emerald-dark);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    transition: all 0.25s ease;
+    box-shadow: 0 6px 18px rgba(16, 36, 27, 0.10);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
   }
-  .music-badge:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26, 56, 43, 0.12); }
-  .music-badge .note { color: var(--gold-dark); font-size: 0.95rem; }
-  .music-badge.playing .note { animation: musicPulse 1.4s infinite ease-in-out; }
-  @keyframes musicPulse { 0%,100% { transform: scale(1); opacity: .7; } 50% { transform: scale(1.2); opacity: 1; } }
+  .music-badge:hover {
+    transform: translateY(-1px);
+    background: var(--paper);
+    box-shadow: 0 8px 22px rgba(16, 36, 27, 0.14);
+  }
+  .music-badge .note { color: var(--gold-dark); font-size: 0.85rem; line-height: 1; }
+  .music-badge.playing .note { animation: musicPulse 1.5s infinite ease-in-out; }
+  @keyframes musicPulse {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50% { transform: scale(1.22); opacity: 1; }
+  }
 
   .menu-btn {
     pointer-events: auto;
-    width: 40px; height: 40px;
-    background: var(--emerald);
-    border: 1px solid var(--gold);
+    width: 38px;
+    height: 38px;
+    background: rgba(251, 248, 242, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--hairline);
     border-radius: 50%;
-    color: var(--gold-light);
-    font-size: 1.1rem;
-    display: flex; align-items: center; justify-content: center;
+    color: var(--emerald);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(26, 56, 43, 0.25);
-    transition: transform 0.3s ease, background 0.3s ease;
+    box-shadow: 0 6px 18px rgba(16, 36, 27, 0.10);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
   }
-  .menu-btn:hover { background: var(--emerald-dark); transform: rotate(90deg); }
+  .menu-btn:hover {
+    transform: translateY(-1px);
+    background: var(--paper);
+    box-shadow: 0 8px 22px rgba(16, 36, 27, 0.14);
+  }
+  .menu-btn span {
+    display: block;
+    height: 1.3px;
+    background: var(--emerald);
+    border-radius: 1px;
+  }
+  .menu-btn span:first-child { width: 14px; }
+  .menu-btn span:last-child { width: 10px; margin-left: 4px; }
 
-  /* ── NAVIGATION DRAWER ────────────────────────────── */
+  /* ── MENÚ DESLIZABLE ──────────────────────────────── */
   .nav-overlay {
-    position: fixed; inset: 0;
-    background: rgba(18, 40, 30, 0.65);
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 36, 27, 0.65);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     z-index: 400;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
   }
   .nav-overlay.open { opacity: 1; pointer-events: auto; }
+
   .nav-drawer {
-    position: fixed; top: 0; right: 0; bottom: 0;
-    width: min(80vw, 320px);
-    background: var(--emerald-dark);
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(82vw, 320px);
+    background: var(--emerald-deep);
     z-index: 401;
-    padding: 2.5rem 1.8rem;
+    padding: 2rem 1.8rem 2.5rem;
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex; flex-direction: column;
-    border-left: 1px solid var(--gold-dark);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid rgba(197, 155, 87, 0.35);
+    overflow-y: auto;
   }
   .nav-overlay.open .nav-drawer { transform: translateX(0); }
+
   .nav-close {
     align-self: flex-end;
-    width: 36px; height: 36px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(201, 160, 99, 0.4);
+    border: 1px solid rgba(197, 155, 87, 0.4);
     background: transparent;
     color: var(--gold-light);
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .nav-close:hover { background: rgba(197, 155, 87, 0.14); color: var(--paper); }
+
+  .nav-seal {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 0.9rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 87, 0.72);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), inset 0 0 0 3px var(--linen);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .nav-monogram-img {
-    width: 84px; height: 84px;
-    display: block; margin: 0 auto 0.8rem;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
   }
   .nav-monogram {
     font-family: 'Cinzel', serif;
     color: var(--gold-light);
-    font-size: 1.1rem;
-    letter-spacing: 0.06em;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-align: center;
-    line-height: 1.4;
-    margin-bottom: 2rem;
+    margin-bottom: 1.6rem;
   }
-  .nav-links { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(197, 155, 87, 0.22);
+  }
+  .nav-links li { border-bottom: 1px solid rgba(197, 155, 87, 0.14); }
   .nav-links a {
-    display: flex; align-items: center; gap: 0.8rem;
-    color: #e5e0d5;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0.2rem;
+    color: #ebe4d6;
     text-decoration: none;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.76rem;
-    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     transition: color 0.25s ease, padding-left 0.25s ease;
   }
-  .nav-links a:hover { color: var(--gold-light); padding-left: 0.4rem; }
-  .nav-links a .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .nav-links a:hover { color: var(--gold-light); padding-left: 0.45rem; }
+  .nav-links a .diamond {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
 
-  /* ── GATE / SOBRE DIGITAL DE APERTURA ─────────────── */
+  /* ── GATE / SOBRE FÍSICO 3D CON FORRO ESMERALDA ───── */
   .gate {
-    position: fixed; inset: 0;
+    position: fixed;
+    inset: 0;
     z-index: 500;
-    display: flex; align-items: center; justify-content: center;
-    background:
-      radial-gradient(ellipse 65% 50% at 50% 40%, rgba(201,160,99,0.28) 0%, transparent 68%),
-      radial-gradient(ellipse 120% 90% at 50% 105%, rgba(45,84,66,0.55) 0%, transparent 62%),
-      linear-gradient(160deg, #12281e 0%, #1a382b 55%, #0c1b14 100%);
-    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, visibility 1.2s 0.15s;
-    perspective: 1400px;
-  }
-  .gate.closed { opacity: 0; visibility: hidden; pointer-events: none; }
-  .envelope-card {
-    background: var(--bg-cream);
-    border: 1px solid var(--gold);
-    border-radius: 20px;
-    padding: 1.5rem 1.6rem 1.4rem;
-    text-align: center;
-    max-width: 480px; width: 95%;
-    box-shadow:
-      0 35px 80px rgba(0,0,0,0.5),
-      0 10px 28px rgba(0,0,0,0.3),
-      inset 0 0 0 1px rgba(201,160,99,0.3);
-    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
     overflow: hidden;
-    perspective: 700px;
-    transform-style: preserve-3d;
-    transform: rotateX(0) rotateY(0) scale(1) translateZ(0);
-    transition: transform 1.1s cubic-bezier(0.55, 0, 0.1, 1);
-    will-change: transform;
+    background:
+      radial-gradient(ellipse 75% 50% at 50% 35%, rgba(197, 155, 87, 0.24) 0%, transparent 68%),
+      radial-gradient(ellipse 120% 90% at 50% 105%, rgba(40, 75, 59, 0.45) 0%, transparent 62%),
+      linear-gradient(165deg, #10241b 0%, #163024 55%, #0a1812 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+    perspective: 1300px;
   }
-  .envelope-card.opening { overflow: visible; }
-  .envelope-card::before {
+  .gate.closed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .envelope-card {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    min-height: 396px;
+    border-radius: 6px;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+  }
+  .envelope-card.opening {
+    transform: translateY(58px);
+  }
+
+  /* 1. Respaldo interior esmeralda del sobre */
+  .envelope-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgba(197, 155, 87, 0.14) 0%, transparent 65%),
+      linear-gradient(180deg, #10241b 0%, #163024 100%);
+    border: 1px solid rgba(197, 155, 87, 0.45);
+    box-shadow: 0 34px 76px rgba(0, 0, 0, 0.50), 0 10px 26px rgba(0, 0, 0, 0.28);
+    z-index: 1;
+  }
+
+  /* 2. Tarjeta interior que se desliza hacia arriba al abrir */
+  .envelope-letter {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    height: 320px;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 87, 0.68);
+    border-radius: 4px;
+    padding: 1.55rem 1.2rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(10, 24, 18, 0.22);
+    transform: translateY(18px) scale(0.96);
+    opacity: 0.92;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    pointer-events: none;
+  }
+  .envelope-letter::before {
     content: '';
-    position: absolute; inset: 9px;
-    border: 1px solid rgba(201,160,99,0.4);
-    border-radius: 17px;
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .letter-mono {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin-bottom: 0.45rem;
+  }
+  .letter-kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.35rem;
+  }
+  .letter-names {
+    font-family: 'Cinzel', serif;
+    font-size: 1.48rem;
+    font-weight: 500;
+    color: var(--emerald);
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    margin-bottom: 0.55rem;
+  }
+  .letter-names .amp {
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--gold);
+    font-size: 0.86em;
+    margin: 0 0.1em;
+  }
+  .letter-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.55rem;
+  }
+  .envelope-card.opening .envelope-letter {
+    animation: letterRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
+  }
+  @keyframes letterRise {
+    0%   { transform: translateY(18px) scale(0.96); opacity: 0.96; box-shadow: 0 10px 28px rgba(10, 24, 18, 0.22); }
+    100% { transform: translateY(-56%) scale(1.03); opacity: 1; box-shadow: 0 28px 60px rgba(10, 24, 18, 0.36); }
+  }
+
+  /* 3. Bolsillo frontal con boca en V y pliegues sutiles de papel */
+  .envelope-front {
+    position: relative;
+    min-height: 396px;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 87, 0.72);
+    border-radius: 6px;
+    padding: 174px 1.8rem 1.85rem;
+    text-align: center;
+    clip-path: polygon(0 0, 50% 114px, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    overflow: hidden;
+  }
+  .envelope-front::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid var(--hairline);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
     pointer-events: none;
     z-index: 2;
   }
-  .gate.closed .envelope-card {
-    transform: rotateX(18deg) rotateY(-28deg) scale(0.62) translateZ(-260px);
-  }
-
-  /* Solapa del sobre: gran triángulo a bleed que ocupa el tercio superior de la tarjeta */
-  .envelope-flap {
-    margin: -1.5rem -1.6rem 0;
-    width: calc(100% + 3.2rem);
-    height: 72px;
-    box-sizing: border-box;
-    background:
-      radial-gradient(140% 90% at 50% 100%, rgba(158,117,59,0.22) 0%, transparent 62%),
-      linear-gradient(160deg, #fbf4e4 0%, #f3e3bf 45%, #e3c88f 100%);
-    border: 1px solid var(--gold-dark);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    filter: drop-shadow(0 6px 10px rgba(158,117,59,0.3));
-    transform-origin: top center;
-    transform: rotateX(0deg);
-    transition: transform 1.3s cubic-bezier(0.6, 0, 0.15, 1), opacity 0.5s ease 0.85s;
-    position: relative;
+  .envelope-creases {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
     z-index: 1;
   }
-  .envelope-flap::after {
+  .envelope-art-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .envelope-spray-left {
+    width: 96px;
+    left: -10px;
+    top: 72px;
+    opacity: 0.72;
+  }
+  .envelope-spray-right {
+    width: 82px;
+    right: -12px;
+    bottom: -14px;
+    transform: rotate(180deg);
+    opacity: 0.52;
+  }
+  .envelope-front-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* 4. Solapa 3D de doble cara (exterior marfil-oro / forro interior esmeralda) */
+  .envelope-flap-3d {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg);
+    z-index: 5;
+    pointer-events: none;
+  }
+  .flap-face {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 5px 5px 0 0;
+  }
+  .flap-front {
+    background:
+      radial-gradient(130% 90% at 50% 100%, rgba(143, 106, 46, 0.22) 0%, transparent 65%),
+      linear-gradient(160deg, #faf4e8 0%, #efe2c6 55%, #e2c896 100%);
+    filter: drop-shadow(0 8px 12px rgba(16, 36, 27, 0.16));
+  }
+  .flap-front::after {
     content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(115deg, transparent 46%, rgba(255,255,255,0.35) 50%, transparent 54%);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, 0.36) 50%, transparent 54%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
-  .envelope-card.opening .envelope-flap {
-    transform: rotateX(-165deg);
+  .flap-back {
+    background:
+      radial-gradient(120% 90% at 50% 25%, rgba(197, 155, 87, 0.20) 0%, transparent 65%),
+      linear-gradient(180deg, #1b3b2c 0%, #10241b 100%);
+    transform: rotateX(180deg);
+  }
+  .flap-back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top: 1px solid rgba(226, 200, 150, 0.32);
+    background:
+      linear-gradient(to bottom right, transparent 49.4%, rgba(226, 200, 150, 0.28) 49.7%, rgba(226, 200, 150, 0.28) 50.3%, transparent 50.6%) left / 50% 100% no-repeat,
+      linear-gradient(to bottom left, transparent 49.4%, rgba(226, 200, 150, 0.28) 49.7%, rgba(226, 200, 150, 0.28) 50.3%, transparent 50.6%) right / 50% 100% no-repeat;
+  }
+  .envelope-card.opening .envelope-flap-3d {
+    animation: flapLift 0.72s cubic-bezier(0.5, 0, 0.15, 1) 0.14s forwards;
+  }
+  @keyframes flapLift {
+    0%   { transform: rotateX(0deg); z-index: 5; }
+    49%  { transform: rotateX(-89deg); z-index: 5; }
+    50%  { transform: rotateX(-91deg); z-index: 0; }
+    100% { transform: rotateX(-176deg); z-index: 0; }
+  }
+
+  /* 5. Sello de lacre clicable con pulso dorado sutil */
+  .env-seal {
+    position: absolute;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 87, 0.80);
+    box-shadow: 0 10px 24px rgba(16, 36, 27, 0.22), inset 0 0 0 3px var(--linen);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 6;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .env-seal::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 155, 87, 0.55);
     opacity: 0;
+    animation: sealPulse 2.8s ease-out infinite;
+    pointer-events: none;
   }
-  /* Escenario apilado: la miniatura del sello (sobre cerrado) y la info completa
-     (revelada al abrir) ocupan el mismo hueco, una encima de otra. */
-  .envelope-stage {
-    position: relative;
-    min-height: 150px;
-    margin-top: 4px;
+  @keyframes sealPulse {
+    0%   { transform: scale(0.96); opacity: 0.6; }
+    70%  { transform: scale(1.16); opacity: 0; }
+    100% { transform: scale(1.16); opacity: 0; }
   }
-  .envelope-teaser, .envelope-content {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  .env-seal:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 12px 28px rgba(16, 36, 27, 0.28), inset 0 0 0 3px var(--linen);
   }
-  .envelope-teaser {
-    opacity: 1;
-    transition: opacity 0.4s ease;
-  }
-  .envelope-card.opening .envelope-teaser { opacity: 0; }
-  .envelope-seal-mini {
-    width: 42px; height: 42px;
-    display: block;
-    margin: 0 auto 0.5rem;
-    filter: drop-shadow(0 6px 12px rgba(158, 117, 59, 0.35));
-    animation: sealFloat 4s ease-in-out infinite;
-  }
-  .envelope-card.opening .envelope-seal-mini {
-    animation: sealBreak 0.7s ease forwards;
-  }
-  @keyframes sealFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-  @keyframes sealBreak {
-    0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(-6px) scale(0.72) rotate(-8deg); opacity: 0; }
-  }
-  .envelope-label {
-    font-family: 'Cinzel', serif;
-    font-size: 0.92rem;
-    letter-spacing: 0.03em;
-    color: var(--emerald);
-  }
-  .envelope-content {
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 1.3s ease 0.75s, transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s;
-  }
-  .envelope-card.opening .envelope-content { opacity: 1; transform: scale(1); }
-  @media (prefers-reduced-motion: reduce) {
-    .envelope-flap, .envelope-card.opening .envelope-flap { transition: none !important; }
-    .envelope-teaser, .envelope-content { transition: none !important; }
-    .envelope-card.opening .envelope-seal-mini { animation: none !important; }
-  }
-  .gate-kicker {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    color: var(--gold-dark);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
+  .env-seal:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
   }
   .wax-seal {
-    width: 64px; height: 64px;
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
     display: block;
-    margin: 0 auto 0.5rem;
-    filter: drop-shadow(0 6px 12px rgba(158, 117, 59, 0.35));
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .envelope-card.opening .env-seal {
+    animation: sealUnseal 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    pointer-events: none;
+  }
+  .envelope-card.opening .env-seal::after { animation: none; opacity: 0; }
+  @keyframes sealUnseal {
+    0%   { transform: translateX(-50%) scale(1); opacity: 1; }
+    35%  { transform: translateX(-50%) scale(0.90); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-16px) scale(0.72); opacity: 0; }
+  }
+
+  .gate-kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
   }
   .gate-names {
     font-family: 'Cinzel', serif;
-    font-size: 1.4rem;
-    letter-spacing: 0.05em;
-    background: linear-gradient(120deg, #9e773b 0%, #e2c290 35%, #c9a063 55%, #e2c290 75%, #9e773b 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--emerald);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--emerald);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+  .gate-names .amp {
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    color: var(--gold);
+    font-weight: 400;
+    font-size: 0.88em;
+    margin: 0 0.14em;
   }
   .gate-sub {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.64rem;
-    letter-spacing: 0.13em;
-    color: var(--muted-text);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--muted);
     text-transform: uppercase;
-    margin: 0.25rem 0 0;
+    margin: 0.3rem 0 1.2rem;
   }
-  .btn-gold {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-    padding: 0.95rem 2.2rem;
-    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  .envelope-card.opening #open-btn { opacity: 0.35; pointer-events: none; transition: opacity 0.28s ease; }
+
+  /* Aterrizaje sutil del pliego al revelarse */
+  .app.hero-arriving {
+    animation: heroSettle 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes heroSettle {
+    0%   { transform: scale(0.985); opacity: 0.92; }
+    100% { transform: none; opacity: 1; }
+  }
+
+  /* ── BOTONES ──────────────────────────────────────── */
+  .btn-editorial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.85rem;
+    background: var(--emerald);
     color: var(--gold-light);
-    border: 1px solid var(--gold);
-    border-radius: 50px;
+    border: 1px solid rgba(197, 155, 87, 0.65);
+    border-radius: 999px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.74rem;
+    font-size: 0.66rem;
     font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(22, 48, 36, 0.18);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-editorial:hover {
+    transform: translateY(-2px);
+    background: var(--emerald-deep);
+    color: #fff;
+    box-shadow: 0 14px 28px rgba(22, 48, 36, 0.26);
+  }
+  .btn-editorial.is-disabled {
+    background: #e6dfd1;
+    color: var(--muted);
+    border-color: rgba(197, 155, 87, 0.30);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .btn-editorial.is-disabled:hover {
+    transform: none;
+    background: #e6dfd1;
+    color: var(--muted);
+    box-shadow: none;
+  }
+
+  .btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.78rem 1.75rem;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid rgba(226, 200, 150, 0.72);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+  .btn-outline-gold:hover {
+    background: rgba(197, 155, 87, 0.16);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.78rem 1.75rem;
+    background: transparent;
+    color: var(--emerald);
+    border: 1px solid rgba(22, 48, 36, 0.34);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1.2;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 10px 24px rgba(26, 56, 43, 0.22);
-    transition: all 0.3s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .btn-outline-dark:hover {
+    background: rgba(22, 48, 36, 0.06);
+    border-color: var(--emerald);
+    transform: translateY(-1px);
+  }
+  .btn-outline-dark.is-disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-editorial svg,
+  .btn-outline-gold svg,
+  .btn-outline-dark svg {
+    display: block;
+    flex-shrink: 0;
+    transform: translateY(-0.04em);
+  }
+
+  /* ── ENCABEZADOS DE SECCIÓN ───────────────────────── */
+  .section-open {
+    padding: 3.5rem 1.65rem;
     position: relative;
-    overflow: hidden;
   }
-  .btn-gold::after {
-    content: '';
-    position: absolute; top: 0; left: -60%;
-    width: 35%; height: 100%;
-    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.4), transparent);
-    transform: skewX(-20deg);
-    animation: btnShine 3.4s ease-in-out infinite;
-  }
-  @keyframes btnShine { 0%, 45% { left: -60%; } 65%, 100% { left: 130%; } }
-  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(26, 56, 43, 0.32); color: #ffffff; }
-  .btn-gold.is-disabled {
-    background: linear-gradient(135deg, #8f8a7c 0%, #726d61 100%);
-    color: #f1ede3;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-  .btn-gold.is-disabled::after { display: none; }
-  .btn-gold.is-disabled:hover { transform: none; box-shadow: none; color: #f1ede3; }
-  .envelope-card.opening #open-btn,
-  .envelope-card.opening .divider-gold { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-
-  .qr-wrap { position: relative; }
-  .qr-lock-overlay {
-    position: absolute; inset: 0;
-    display: none;
-    flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
-    background: rgba(251, 249, 244, 0.94);
-    backdrop-filter: blur(2px);
-    border-radius: 17px;
-    color: var(--gold-dark);
-    text-align: center;
-  }
-  .qr-wrap.is-locked .qr-lock-overlay { display: flex; }
-  #qr-canvas svg { width: 100%; height: 100%; display: block; }
-  .qr-lock-overlay span {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--emerald);
-    line-height: 1.5;
-  }
-
-  /* ── SECCIONES Y TARJETAS EN CASO ─────────────────── */
-  .section-wrap { padding: 1.2rem 1.4rem; }
-  .card-premium {
-    background: var(--card-bg);
-    border-radius: 24px;
-    padding: 2.2rem 1.6rem;
-    border: 1px solid rgba(201, 160, 99, 0.25);
-    box-shadow: var(--shadow-soft);
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-  }
-  .card-premium:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-
-  /* Encabezados de sección */
-  .section-header { text-align: center; margin-bottom: 1.6rem; }
+  .section-header { text-align: center; margin-bottom: 1.9rem; }
   .section-tag {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.64rem;
+    font-size: 0.61rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.28em;
     color: var(--gold-dark);
     text-transform: uppercase;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.45rem;
   }
   .section-title {
     font-family: 'Cinzel', serif;
     font-size: 1.65rem;
     color: var(--emerald);
     font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    margin-bottom: 0.85rem;
   }
-  .section-icon { color: var(--gold-dark); display: flex; justify-content: center; margin: 0.3rem 0; }
+  .plate-emerald .section-tag { color: var(--gold-light); }
+  .plate-emerald .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.72rem;
+    color: var(--paper);
+    letter-spacing: 0.01em;
+  }
 
-  .hourglass {
-    position: relative; width: 34px; height: 34px;
-    margin: 0.3rem auto; color: var(--gold-dark);
-  }
-  .hourglass svg { position: absolute; inset: 0; }
-  .hg-sand {
-    position: absolute; left: 50%; width: 11px; margin-left: -5.5px;
-    background: var(--gold);
-    animation-duration: 4.2s; animation-iteration-count: infinite; animation-timing-function: ease-in-out;
-  }
-  .hg-sand-top {
-    top: 9px; height: 9px;
-    clip-path: polygon(10% 0, 90% 0, 50% 100%);
-    transform-origin: top center;
-    animation-name: hgDrain;
-  }
-  .hg-sand-bottom {
-    bottom: 9px; height: 9px;
-    clip-path: polygon(50% 0, 10% 100%, 90% 100%);
-    transform-origin: bottom center;
-    animation-name: hgFill;
-  }
-  @keyframes hgDrain {
-    0% { transform: scaleY(1); opacity: 1; }
-    68% { transform: scaleY(0); opacity: 1; }
-    84% { transform: scaleY(0); opacity: 1; }
-    92% { opacity: 0; }
-    93% { transform: scaleY(1); opacity: 0; }
-    100% { transform: scaleY(1); opacity: 1; }
-  }
-  @keyframes hgFill {
-    0% { transform: scaleY(0); opacity: 1; }
-    68% { transform: scaleY(1); opacity: 1; }
-    84% { transform: scaleY(1); opacity: 1; }
-    92% { opacity: 0; }
-    93% { transform: scaleY(0); opacity: 0; }
-    100% { transform: scaleY(0); opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hg-sand { animation: none !important; }
-    .hg-sand-top { transform: scaleY(.4); }
-    .hg-sand-bottom { transform: scaleY(.6); }
-  }
-  .divider-gold {
-    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-    margin: 0.6rem auto 0; max-width: 140px;
-  }
-  .divider-gold .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .divider-gold .icon { color: var(--gold); font-size: 0.75rem; }
-
-  /* ── 1. HERO SECTION ──────────────────────────────── */
-  .hero-card {
+  /* ── 1. HERO EDITORIAL (CANOPY ACUARELA + ARCO CONCÉNTRICO) ── */
+  .hero {
+    position: relative;
+    padding: 5.2rem 1.65rem 2.2rem;
     text-align: center;
-    padding: 3.5rem 1.6rem 2.8rem;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(201,160,99,0.12) 0%, transparent 60%),
-      var(--card-bg);
+    overflow: hidden;
+  }
+  .hero > *:not(.floral-spray) { position: relative; z-index: 1; }
+  .hero-spray-left {
+    top: -12px;
+    left: -18px;
+    width: clamp(78px, 21vw, 108px);
+    opacity: 0.72;
+  }
+  .hero-spray-right {
+    top: -12px;
+    right: -18px;
+    width: clamp(78px, 21vw, 108px);
+    transform: scaleX(-1);
+    opacity: 0.72;
   }
   .hero-monogram {
-    width: 108px; height: 108px;
-    display: block; margin: 0 auto 1rem;
-    filter: drop-shadow(0 6px 14px rgba(158, 117, 59, 0.3));
+    width: 102px;
+    height: 102px;
+    display: block;
+    margin: 0 auto 0.75rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
   }
   .hero-kicker {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.34em;
+    letter-spacing: 0.3em;
     color: var(--gold-dark);
     text-transform: uppercase;
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.75rem;
   }
   .hero-names {
     font-family: 'Cinzel', serif;
-    font-size: 2.2rem;
-    font-weight: 600;
+    font-size: 2.5rem;
+    font-weight: 500;
     color: var(--emerald);
-    line-height: 1.15;
-    letter-spacing: 0.03em;
+    line-height: 1.06;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.9rem;
   }
-  .hero-amp { font-family: 'Cinzel', serif; font-weight: 500; color: var(--gold); font-size: 0.85em; vertical-align: middle; margin: 0 0.1em; }
+  .hero-amp {
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--gold);
+    font-size: 0.72em;
+    margin-right: 0.12em;
+    vertical-align: 0.04em;
+  }
+
+  /* Arco concéntrico perfecto: padding 8px = passe-partout uniforme */
+  .arch-frame {
+    width: min(276px, 80%);
+    margin: 0 auto 2rem;
+    padding: 8px;
+    border: 1px solid rgba(197, 155, 87, 0.58);
+    border-radius: 999px 999px 0 0;
+    background: var(--paper);
+    box-shadow: 0 16px 34px rgba(16, 36, 27, 0.10);
+  }
+  .arch-inner {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    aspect-ratio: 3 / 4.1;
+    background: #ede6d6;
+  }
+  .arch-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+  }
+
+  .hero-date-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-date-row .rule { width: 32px; height: 1px; background: rgba(197, 155, 87, 0.58); }
   .hero-date {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    color: var(--gold-dark);
-    margin: 1rem 0 1.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    color: var(--emerald);
     text-transform: uppercase;
   }
   .hero-quote {
     font-style: italic;
     font-size: 1.15rem;
-    color: var(--body-text);
-    max-width: 320px;
-    margin: 0 auto;
-    line-height: 1.5;
+    color: var(--body);
+    max-width: 315px;
+    margin: 0 auto 1.8rem;
+    line-height: 1.56;
   }
 
-  /* ── 2. CUENTA ATRÁS ──────────────────────────────── */
+  /* ── 2. CUENTA ATRÁS (LÁMINA ESMERALDA) ───────────── */
   .countdown-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.6rem;
-    margin: 1.4rem 0 1.6rem;
+    align-items: center;
+    margin: 1.9rem 0 2.1rem;
   }
   .cd-box {
-    background: var(--muted-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 16px;
-    padding: 0.85rem 0.3rem;
     text-align: center;
+    padding: 0.25rem 0.2rem;
+    border-right: 1px solid rgba(226, 200, 150, 0.28);
     min-width: 0;
   }
+  .cd-box:last-child { border-right: none; }
   .cd-val {
     display: block;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2.1rem;
-    font-weight: 600;
-    color: var(--emerald);
+    font-size: 2.25rem;
+    font-weight: 400;
+    color: var(--paper);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
   .cd-lbl {
     display: block;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.56rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--gold-dark);
+    font-size: 0.54rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--gold-light);
     text-transform: uppercase;
-    margin-top: 0.3rem;
+    margin-top: 0.5rem;
   }
 
-  /* ── 3. EL GRAN DÍA (LUGAR) ───────────────────────── */
-  .img-frame {
-    border-radius: 16px;
-    overflow: hidden;
-    margin: 1.2rem 0;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  /* ── 3. EL GRAN DÍA (PAPEL PURO, LA ACUARELA ES PROTAGONISTA) ── */
+  .details-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 1.05rem 0;
+    margin: 0 0 1.9rem;
+    text-align: center;
   }
+  .detail-item {
+    padding: 0 0.35rem;
+    border-right: 1px solid var(--hairline-soft);
+  }
+  .detail-item:last-child { border-right: none; }
+  .detail-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .detail-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--emerald);
+    line-height: 1.25;
+  }
+
   .venue-carousel {
     display: flex;
-    gap: 0.8rem;
+    gap: 0.9rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    margin: 1.2rem 0 0.6rem;
     scrollbar-width: none;
+    margin-bottom: 0.9rem;
   }
   .venue-carousel::-webkit-scrollbar { display: none; }
   .venue-slide {
     flex: 0 0 100%;
     aspect-ratio: 4 / 5;
     scroll-snap-align: center;
-    border-radius: 16px;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--hairline-soft);
+    box-shadow: var(--shadow-soft);
     cursor: pointer;
+    background: #ede6d6;
   }
   .venue-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
   .venue-dots {
-    display: flex; justify-content: center; align-items: center;
-    gap: 0.5rem; margin-bottom: 0.4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
   }
   .venue-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--border-gold); opacity: .45;
-    transition: opacity .25s ease, transform .25s ease, background .25s ease;
+    width: 8px;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(197, 155, 87, 0.42);
+    transition: width 0.25s ease, background-color 0.25s ease;
+    cursor: pointer;
   }
-  .venue-dot.active { opacity: 1; transform: scale(1.4); background: var(--emerald); }
-  .img-frame img { width: 100%; height: auto; display: block; }
-  
-  .details-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.8rem;
-    margin: 1.4rem 0;
+  .venue-dot.active { width: 22px; background: var(--emerald); }
+  .venue-caption {
     text-align: center;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 1.6rem;
   }
-  .detail-item { padding: 0.6rem 0.2rem; }
-  .detail-icon { font-size: 1.4rem; color: var(--gold); margin-bottom: 0.3rem; }
-  .detail-title { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; color: var(--gold-dark); text-transform: uppercase; }
-  .detail-text { font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--emerald-dark); font-weight: 600; margin-top: 0.2rem; }
 
-  /* ── 4. HORARIOS ──────────────────────────────────── */
-  .schedule-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+  /* ── 4. HORARIOS (LÁMINA LINO LIMPIA) ──────────────── */
+  .schedule-timeline {
+    position: relative;
+    max-width: 300px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .schedule-timeline::before {
+    content: '';
+    position: absolute;
+    left: 74px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: rgba(197, 155, 87, 0.58);
+  }
   .schedule-row {
-    display: flex; align-items: center; gap: 1.2rem;
-    padding: 0.9rem 1.1rem;
-    background: var(--muted-bg);
-    border-radius: 16px;
-    border-left: 3px solid var(--gold);
+    display: grid;
+    grid-template-columns: 64px 20px 1fr;
+    align-items: start;
   }
   .schedule-time {
-    font-family: 'Cinzel', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.32rem;
+    font-weight: 500;
     color: var(--emerald);
-    min-width: 65px;
+    text-align: right;
+    line-height: 1.05;
+    padding-top: 0.1rem;
+    font-variant-numeric: tabular-nums;
   }
-  .schedule-info .event-title { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 600; color: var(--dark-text); }
-  .schedule-info .event-desc { font-size: 0.85rem; color: var(--muted-text); font-style: italic; }
+  .schedule-node {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    margin: 0.45rem auto 0;
+    box-shadow: 0 0 0 4px var(--linen);
+    position: relative;
+    z-index: 1;
+  }
+  .schedule-row:last-child .schedule-node {
+    background: var(--emerald);
+    border: 1px solid var(--gold);
+  }
+  .schedule-info { padding-left: 0.65rem; }
+  .schedule-info .event-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--emerald);
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+  .schedule-info .event-desc {
+    font-size: 0.96rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.15rem;
+  }
 
-  /* ── 5. NUESTRA HISTORIA & GALERÍA ────────────────── */
-  .timeline-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin: 1.4rem 0 2rem;
+  /* ── 5. NUESTRA HISTORIA (MÁRGENES 100% DESPEJADOS) ── */
+  .chapters-list {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
   }
-  .timeline-card {
-    background: var(--muted-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 16px;
-    padding: 1.2rem 0.8rem;
-    text-align: center;
+  .chapter-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.05rem 0.25rem;
+    border-bottom: 1px solid var(--hairline-soft);
   }
-  .timeline-icon { font-size: 1.6rem; color: var(--gold-dark); margin-bottom: 0.4rem; }
-  .timeline-label { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600; color: var(--emerald); }
+  .chapter-row:last-child { border-bottom: none; }
+  .chapter-main { display: flex; align-items: baseline; gap: 0.9rem; min-width: 0; }
+  .chapter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.32rem;
+    color: var(--gold-dark);
+    min-width: 1.7rem;
+  }
+  .chapter-row:last-child .chapter-num { color: var(--emerald); font-weight: 600; }
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.24rem;
+    color: var(--emerald);
+  }
+  .chapter-row:last-child .chapter-title { font-weight: 600; }
+  .chapter-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    flex-shrink: 0;
+  }
+  .chapter-row:last-child .chapter-tag { color: var(--emerald); font-weight: 600; }
 
+  /* Galería oculta (pendiente de fotos reales) */
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 0.8rem;
+    margin-top: 1.8rem;
   }
   .gallery-item {
-    border-radius: 14px;
+    border-radius: 10px;
     overflow: hidden;
-    aspect-ratio: 3/4;
+    aspect-ratio: 3 / 4;
     cursor: pointer;
-    position: relative;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-soft);
   }
   .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item:hover img { transform: scale(1.05); }
 
-  /* ── 6. CÓDIGO DE VESTIMENTA ──────────────────────── */
-  .vestimenta-box { text-align: center; }
-  .vestimenta-box .img-frame {
-    max-width: 230px;
-    margin-left: auto;
-    margin-right: auto;
-    background: var(--bg-cream);
+  /* ── 6. CÓDIGO DE VESTIMENTA (ACUARELA + EUCALIPTO) ── */
+  .vestimenta-box {
+    position: relative;
+    text-align: center;
+    padding: 3.4rem 1.65rem;
+    overflow: hidden;
+  }
+  .vestimenta-box > *:not(.floral-spray) { position: relative; z-index: 1; }
+  .dress-spray-left {
+    bottom: -14px;
+    left: -16px;
+    width: clamp(58px, 16vw, 82px);
+    transform: rotate(180deg) scaleX(-1);
+    opacity: 0.46;
+  }
+  .dress-spray-right {
+    bottom: -14px;
+    right: -16px;
+    width: clamp(58px, 16vw, 82px);
+    transform: rotate(180deg);
+    opacity: 0.46;
   }
   .vestimenta-tag {
     display: inline-block;
-    padding: 0.4rem 1.4rem;
+    padding: 0.42rem 1.4rem;
     background: var(--emerald);
     color: var(--gold-light);
-    font-family: 'Cinzel', serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    border-radius: 50px;
-    margin: 0.8rem 0 1.2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+  }
+  .dress-art {
+    max-width: 245px;
+    margin: 0.3rem auto 1.1rem;
+  }
+  .dress-art img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+  .vestimenta-note {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--body);
+    max-width: 270px;
+    margin: 0 auto;
   }
 
-  /* ── 7. RSVP / CONFIRMAR ASISTENCIA ───────────────── */
-  .rsvp-buttons {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-    margin-top: 1.6rem;
+  /* ── 7. RECUERDOS, REGALOS & SOLO ADULTOS ─────────── */
+  .stacked-editorial { text-align: center; }
+  .stacked-divider {
+    height: 1px;
+    max-width: 96px;
+    background: var(--hairline);
+    margin: 2.8rem auto;
   }
-  .btn-whatsapp {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-    padding: 1.1rem 1.4rem;
-    background: linear-gradient(135deg, var(--bg-cream) 0%, var(--muted-bg) 100%);
-    border: 1px solid var(--border-gold);
-    border-radius: 20px;
-    text-decoration: none;
-    color: var(--dark-text);
-    box-shadow: 0 6px 20px rgba(26, 56, 43, 0.06);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  .editorial-copy {
+    font-size: 1.08rem;
+    color: var(--body);
+    max-width: 320px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.62;
+  }
+  .qr-wrap {
     position: relative;
-    overflow: hidden;
+    display: inline-block;
+    background: var(--paper);
+    padding: 1.1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    margin-bottom: 1.4rem;
+    box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--hairline-soft);
   }
-  .btn-whatsapp::before {
-    content: '';
+  #qr-canvas { width: 144px; height: 144px; }
+  #qr-canvas svg { width: 100%; height: 100%; display: block; }
+  .qr-lock-overlay {
     position: absolute;
-    top: 0; left: 0; bottom: 0;
-    width: 4px;
-    background: linear-gradient(180deg, #25D366 0%, #128C7E 100%);
-    border-radius: 4px 0 0 4px;
-    transition: width 0.3s ease;
+    inset: 5px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background: rgba(251, 248, 242, 0.96);
+    border: 1px dashed rgba(197, 155, 87, 0.58);
+    color: var(--gold-dark);
+    text-align: center;
+    padding: 0.5rem;
   }
-  .btn-whatsapp:hover::before { width: 6px; }
-  .btn-whatsapp:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--gold);
-    background: var(--bg-cream);
+  .qr-wrap.is-locked .qr-lock-overlay { display: flex; }
+  .qr-lock-overlay span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    line-height: 1.5;
   }
-  .btn-whatsapp:active { transform: translateY(-1px) scale(0.98); }
-  .btn-whatsapp::after {
-    content: '';
-    position: absolute; top: 0; left: -60%;
-    width: 30%; height: 100%;
-    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
-    transform: skewX(-20deg);
-    pointer-events: none;
+  .recuerdos-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    max-width: 316px;
+    margin: 0 auto;
   }
-  .btn-whatsapp:hover::after { animation: waShine 1.1s ease; }
-  @keyframes waShine { from { left: -60%; } to { left: 130%; } }
-  .wa-icon-badge {
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-    color: #ffffff;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35), 0 0 0 3px var(--bg-cream), 0 0 0 4px rgba(201,160,99,0.4);
-    transition: transform 0.3s ease;
+  .recuerdos-actions .btn-editorial,
+  .recuerdos-actions .btn-outline-dark {
+    width: 100%;
+    padding-left: 1.35rem;
+    padding-right: 1.35rem;
+    letter-spacing: 0.14em;
   }
-  .btn-whatsapp:hover .wa-icon-badge { transform: scale(1.08) rotate(-5deg); }
-  .wa-content { display: flex; flex-direction: column; text-align: left; }
-  .wa-title { font-family: 'Cinzel', serif; font-size: 0.98rem; font-weight: 600; color: var(--emerald-dark); letter-spacing: 0.04em; }
-  .wa-sub { font-family: 'Cormorant Garamond', serif; font-size: 0.88rem; font-style: italic; color: var(--muted-text); margin-top: 0.1rem; }
-  .wa-arrow { margin-left: auto; color: var(--gold-dark); font-size: 1.1rem; transition: transform 0.3s ease, color 0.3s ease; }
-  .btn-whatsapp:hover .wa-arrow { transform: translateX(4px); color: #25D366; }
 
-  /* ── 7.5 FORMULARIOS (RSVP / ALERGIAS) ────────────── */
+  .adults-note {
+    max-width: 310px;
+    margin: 0 auto;
+  }
+  .adults-note .section-tag { margin-bottom: 0.55rem; }
+  .adults-note p:not(.section-tag) {
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--muted);
+    line-height: 1.62;
+  }
+
+  /* ── 8. FORMULARIOS RSVP & ALERGIAS (LÁMINAS LINO) ── */
   .form-card {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
-    margin-top: 1.6rem;
+    gap: 1.15rem;
+    margin-top: 1.3rem;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .form-field { display: flex; flex-direction: column; gap: 0.4rem; text-align: left; }
+  .form-field { display: flex; flex-direction: column; gap: 0.45rem; text-align: left; }
   .form-label {
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--gold-dark);
   }
   .form-input,
   .form-textarea {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.95rem;
-    color: var(--dark-text);
-    background: var(--bg-cream);
-    border: 1px solid var(--border-gold);
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.08rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 0.72rem 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
+  .form-input::placeholder,
+  .form-textarea::placeholder { color: #9c9284; font-style: italic; }
   .form-input:focus,
-  .form-textarea:focus { outline: none; border-color: var(--gold); }
-  .form-textarea { resize: vertical; min-height: 90px; }
-  .form-radio-group,
-  .form-checkbox-group { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; }
-  .form-radio-option,
-  .form-checkbox-option {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--dark-text);
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(22, 48, 36, 0.08);
   }
-  .form-submit-btn {
-    align-self: center;
-    padding: 0.95rem 2.4rem;
-    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-    color: var(--gold-light);
-    border: 1px solid var(--gold);
-    border-radius: 50px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.78rem;
+  .form-textarea { resize: vertical; min-height: 92px; }
+
+  .form-radio-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .form-radio-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .form-radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .radio-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+  .radio-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .form-radio-option:has(input:checked) {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: var(--paper);
+    box-shadow: 0 8px 18px rgba(22, 48, 36, 0.18);
+  }
+  .form-radio-option:has(input:checked) .radio-sub { color: var(--gold-light); }
+  .form-radio-option:has(input:focus-visible) {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 2px;
+  }
+
+  .form-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .form-checkbox-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--paper);
+    color: var(--body);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .form-checkbox-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .form-checkbox-option:has(input:checked) {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: var(--gold-light);
+  }
+  .form-checkbox-option:has(input:focus-visible) {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 2px;
+  }
+
+  .form-submit-btn {
+    width: 100%;
+    padding: 0.92rem 2rem;
+    background: var(--emerald);
+    color: var(--gold-light);
+    border: 1px solid rgba(197, 155, 87, 0.65);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.3s ease;
+    box-shadow: 0 10px 22px rgba(22, 48, 36, 0.18);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
   }
-  .form-submit-btn:hover:not(:disabled) { transform: translateY(-2px); color: #fff; }
+  .form-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--emerald-deep);
+    color: #fff;
+  }
   .form-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .form-status { text-align: center; font-size: 0.88rem; min-height: 1.2em; }
+
+  .form-status {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    min-height: 1.3em;
+  }
   .form-status--success { color: var(--emerald); }
-  .form-status--error { color: #a94442; }
+  .form-status--error { color: #8c2d2d; }
+
   .wa-inline-links {
     text-align: center;
-    margin-top: 0.4rem;
+    margin-top: 0.95rem;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.78rem;
-    color: var(--muted-text);
+    font-size: 0.66rem;
+    color: var(--muted);
+    line-height: 1.6;
   }
-  .wa-inline-links a { color: var(--gold-dark); text-decoration: underline; margin: 0 0.3rem; }
+  .wa-inline-links a {
+    color: var(--emerald);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+    margin: 0 0.22rem;
+  }
+  .wa-inline-links a:hover { color: var(--gold-dark); }
 
-  /* ── MODALS & POPUPS ──────────────────────────────── */
+  /* ── 9. CIERRE DE PAPEL Y ACUARELA ────────────────── */
+  .site-footer {
+    position: relative;
+    padding: 3.6rem 1.8rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .site-footer > *:not(.floral-spray) { position: relative; z-index: 1; }
+  .footer-spray-left {
+    bottom: -14px;
+    left: -18px;
+    width: clamp(72px, 19vw, 98px);
+    transform: rotate(180deg) scaleX(-1);
+    opacity: 0.62;
+  }
+  .footer-spray-right {
+    bottom: -14px;
+    right: -18px;
+    width: clamp(72px, 19vw, 98px);
+    transform: rotate(180deg);
+    opacity: 0.62;
+  }
+  .footer-quote {
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--body);
+    max-width: 310px;
+    margin: 1.25rem auto 1.4rem;
+    line-height: 1.58;
+  }
+  .footer-names {
+    font-family: 'Alex Brush', cursive;
+    font-size: 3.15rem;
+    color: var(--emerald);
+    line-height: 1.1;
+    margin-bottom: 0.65rem;
+  }
+  .footer-names .amp {
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.62em;
+    margin: 0 0.1em;
+    color: var(--gold-dark);
+    vertical-align: 0.08em;
+  }
+  .footer-colophon {
+    background: var(--emerald-deep);
+    color: var(--gold-light);
+    padding: 1rem 1.2rem;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  /* ── MODALES ──────────────────────────────────────── */
   .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(18, 40, 30, 0.7);
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 36, 27, 0.74);
     backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     z-index: 600;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 1.5rem;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.35s ease;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
   }
   .modal-overlay.active { opacity: 1; pointer-events: auto; }
   .modal-card {
-    background: var(--bg-cream);
-    border-radius: 24px;
-    padding: 2.2rem 1.8rem;
-    max-width: 400px; width: 100%;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 87, 0.68);
+    border-radius: 6px;
+    padding: 2.3rem 1.7rem 2rem;
+    max-width: 390px;
+    width: 100%;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
     position: relative;
-    transform: translateY(20px);
+    overflow: hidden;
+    transform: translateY(18px);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-card::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 3px;
+    pointer-events: none;
   }
   .modal-overlay.active .modal-card { transform: translateY(0); }
   .modal-close {
-    position: absolute; top: 1.2rem; right: 1.2rem;
-    background: transparent; border: none; font-size: 1.2rem; color: var(--muted-text); cursor: pointer;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--hairline-soft);
+    font-size: 0.9rem;
+    color: var(--muted);
+    cursor: pointer;
+    z-index: 2;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
+  .modal-close:hover { color: var(--emerald); border-color: var(--gold); }
   .iban-code {
-    font-family: monospace;
-    font-size: 1.1rem;
-    background: var(--muted-bg);
-    padding: 0.8rem;
-    border-radius: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    background: var(--linen);
+    padding: 0.85rem 0.75rem;
+    border-radius: 6px;
     border: 1px dashed var(--gold);
-    margin: 1.2rem 0;
-    color: var(--emerald-dark);
+    margin: 1.2rem 0 1.35rem;
+    color: var(--emerald);
     word-break: break-all;
   }
 
-  /* ── TOQUES FLORALES DE FONDO (vector, sin imágenes) ── */
-  .floral {
-    position: absolute;
-    width: 118px; height: auto;
-    color: var(--gold);
-    opacity: 0.4;
-    pointer-events: none;
-    z-index: 0;
+  .lightbox-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    max-width: 440px;
+    overflow: visible;
   }
-  .floral.tl { top: -8px; left: -10px; }
-  .floral.tr { top: -8px; right: -10px; transform: scaleX(-1); }
-  .floral.bl { bottom: -8px; left: -10px; transform: scaleY(-1); }
-  .floral.br { bottom: -8px; right: -10px; transform: scale(-1, -1); }
-  .app > .floral { width: 150px; opacity: 0.3; }
-  .envelope-card .floral { width: 52px; opacity: 0.4; color: var(--gold-dark); }
-  .card-premium .floral { width: 92px; opacity: 0.28; }
-
-  /* ── PETALS FLOATING ──────────────────────────────── */
-  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; max-width: 480px; margin: 0 auto; }
-  .petal {
-    position: absolute; top: -5%;
-    width: 8px; height: 11px;
-    background: radial-gradient(ellipse at 30% 30%, #f7e1e1, #d9b5a3 70%);
-    border-radius: 70% 20% 70% 20%;
-    opacity: 0;
-    animation: petalFall linear infinite;
-  }
-  @keyframes petalFall {
-    0%   { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
-    10%  { opacity: 0.6; }
-    90%  { opacity: 0.4; }
-    100% { transform: translateY(112vh) translateX(var(--drift,40px)) rotate(360deg); opacity: 0; }
+  .lightbox-card::before { display: none; }
+  .lightbox-card img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
   }
 
   /* ── REVEAL ON SCROLL ─────────────────────────────── */
-  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .js .reveal.visible { opacity: 1; transform: translateY(0); }
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .js .reveal.visible { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal, .wax-seal, .btn-gold::after, .music-badge .note, .petal, .app { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    .reveal, .music-badge .note, .envelope-flap-3d, .envelope-letter, .env-seal, .env-seal::after, .envelope-card, .gate, .app.hero-arriving {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .gate.closed { opacity: 0 !important; visibility: hidden !important; }
   }
 </style>
 </head>
 <body>
 
-<!-- ══ PANTALLA SOBRE DIGITAL DE APERTURA ════════════ -->
+<!-- ══ PANTALLA SOBRE FÍSICO 3D DE APERTURA ══════════ -->
 <div class="gate" id="gate">
   <div class="envelope-card">
-    <svg class="floral tl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-      <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-      <path d="M22 145 C 12 140, 2 142, -4 133" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="-6" cy="131" rx="10" ry="5" transform="rotate(24 -6 131)" fill="currentColor" fill-opacity=".45"/>
-      <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-      <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      <circle cx="70" cy="12" r="2" fill="currentColor" fill-opacity=".4"/>
-    </svg>
-    <svg class="floral br" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-      <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-      <path d="M22 145 C 12 140, 2 142, -4 133" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="-6" cy="131" rx="10" ry="5" transform="rotate(24 -6 131)" fill="currentColor" fill-opacity=".45"/>
-      <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-      <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      <circle cx="70" cy="12" r="2" fill="currentColor" fill-opacity=".4"/>
-    </svg>
-    <div class="envelope-flap"></div>
-    <div class="envelope-stage">
-      <div class="envelope-teaser">
-        <img class="envelope-seal-mini" src="img/monogram.png" alt="Monograma Gloria &amp; José">
-        <p class="envelope-label">Gloria &amp; José</p>
+    <div class="envelope-back" aria-hidden="true"></div>
+
+    <div class="envelope-letter" aria-hidden="true">
+      <img class="letter-mono" src="img/monogram.png" alt="">
+      <p class="letter-kicker">Nuestra Boda · Sevilla</p>
+      <p class="letter-names">Gloria <span class="amp">&amp;</span> José</p>
+      <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+      <p class="letter-date">31 · Julio · 2027</p>
+    </div>
+
+    <div class="envelope-front">
+      <svg class="envelope-creases" viewBox="0 0 380 396" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Pliegues diagonales sutiles de sobre real -->
+        <line x1="0" y1="396" x2="190" y2="114" stroke="rgba(143,106,46,0.11)" stroke-width="1"/>
+        <line x1="380" y1="396" x2="190" y2="114" stroke="rgba(143,106,46,0.11)" stroke-width="1"/>
+        <!-- Sombra/filete en el borde en V del bolsillo -->
+        <polyline points="0,0 190,114 380,0" fill="none" stroke="rgba(197,155,87,0.42)" stroke-width="1.2"/>
+      </svg>
+      <div class="envelope-art-clip" aria-hidden="true">
+        <img class="floral-spray envelope-spray-left" src="img/floral-spray.png" alt="">
+        <img class="floral-spray envelope-spray-right" src="img/floral-spray.png" alt="">
       </div>
-      <div class="envelope-content">
-        <p class="gate-kicker">Con mucha ilusión, os invitamos a la boda de</p>
-        <img class="wax-seal" src="img/monogram.png" alt="Monograma Gloria &amp; José">
-        <p class="gate-names">Gloria & José</p>
-        <p class="gate-sub">31 de Julio de 2027</p>
+      <div class="envelope-front-content">
+        <p class="gate-kicker">Con mucha ilusión</p>
+        <p class="gate-names">Gloria <span class="amp">&amp;</span> José</p>
+        <p class="gate-sub">31 de Julio de 2027 · Sevilla</p>
+        <div class="hairline-ornament" style="margin-bottom:1.35rem;"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+        <button class="btn-editorial" id="open-btn" onclick="openInvitation()" style="width:100%;" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          Abrir Invitación
+        </button>
       </div>
     </div>
-    <div class="divider-gold" style="margin:0.6rem auto 0.8rem"><span class="line"></span><span class="icon">♦</span><span class="line"></span></div>
-    <button class="btn-gold" id="open-btn" onclick="openInvitation()" style="padding:0.58rem 1.3rem; font-size:0.62rem;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Abrir Invitación
+
+    <div class="envelope-flap-3d" aria-hidden="true">
+      <div class="flap-face flap-front"></div>
+      <div class="flap-face flap-back"></div>
+    </div>
+
+    <button class="env-seal" type="button" onclick="openInvitation()" aria-label="Toca el sello para abrir la invitación">
+      <img class="wax-seal" src="img/monogram.png" alt="Monograma Gloria &amp; José">
     </button>
   </div>
 </div>
 
 <div class="progress-bar" id="progress"></div>
 
-<!-- ══ BARRA SUPERIOR DE CONTROL ═════════════════════ -->
+<!-- ══ BARRA SUPERIOR DE CONTROL (sin border-bottom) ══ -->
 <div class="topbar">
-  <button class="music-badge playing" id="music-badge" onclick="toggleMusic()">
+  <button class="music-badge playing" id="music-badge" onclick="toggleMusic()" type="button">
     <span class="note">♪</span> <span id="music-label">Música</span>
   </button>
-  <button class="menu-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menú">☰</button>
+  <button class="menu-btn" id="menu-btn" onclick="toggleMenu()" type="button" aria-label="Menú">
+    <span></span>
+    <span></span>
+  </button>
 </div>
 
 <!-- ══ MENÚ DESLIZABLE ═══════════════════════════════ -->
-<div class="nav-overlay" id="nav-overlay">
-  <nav class="nav-drawer">
-    <button class="nav-close" onclick="toggleMenu()" aria-label="Cerrar">✕</button>
-    <img class="nav-monogram-img" src="img/monogram.png" alt="Monograma Gloria &amp; José">
-    <p class="nav-monogram">Boda Gloria &amp; José</p>
+<div class="nav-overlay" id="nav-overlay" onclick="if(event.target===this) toggleMenu()">
+  <nav class="nav-drawer" aria-label="Navegación de la invitación">
+    <button class="nav-close" onclick="toggleMenu()" type="button" aria-label="Cerrar">✕</button>
+    <div class="nav-seal">
+      <img class="nav-monogram-img" src="img/monogram.png" alt="Monograma Gloria &amp; José">
+    </div>
+    <p class="nav-monogram">Gloria &amp; José</p>
     <ul class="nav-links">
-      <li><a href="#inicio" onclick="toggleMenu()"><span class="dot"></span>Inicio</a></li>
-      <li><a href="#cuenta-atras" onclick="toggleMenu()"><span class="dot"></span>Cuenta Atrás</a></li>
-      <li><a href="#gran-dia" onclick="toggleMenu()"><span class="dot"></span>El Gran Día</a></li>
-      <li><a href="#horarios" onclick="toggleMenu()"><span class="dot"></span>Horarios</a></li>
-      <li><a href="#historia" onclick="toggleMenu()"><span class="dot"></span>Nuestra Historia</a></li>
-      <li><a href="#vestimenta" onclick="toggleMenu()"><span class="dot"></span>Vestimenta</a></li>
-      <li><a href="#recuerdos" onclick="toggleMenu()"><span class="dot"></span>Recuerdos</a></li>
-      <li><a href="#lista" onclick="toggleMenu()"><span class="dot"></span>Regalos</a></li>
-      <li><a href="#confirmar" onclick="toggleMenu()"><span class="dot"></span>Confirmar Asistencia</a></li>
-      <li><a href="#alergias" onclick="toggleMenu()"><span class="dot"></span>Alergias</a></li>
+      <li><a href="#inicio" onclick="toggleMenu()"><span class="diamond"></span>Inicio</a></li>
+      <li><a href="#cuenta-atras" onclick="toggleMenu()"><span class="diamond"></span>Cuenta Atrás</a></li>
+      <li><a href="#gran-dia" onclick="toggleMenu()"><span class="diamond"></span>El Gran Día</a></li>
+      <li><a href="#horarios" onclick="toggleMenu()"><span class="diamond"></span>Horarios</a></li>
+      <li><a href="#historia" onclick="toggleMenu()"><span class="diamond"></span>Nuestra Historia</a></li>
+      <li><a href="#vestimenta" onclick="toggleMenu()"><span class="diamond"></span>Vestimenta</a></li>
+      <li><a href="#recuerdos" onclick="toggleMenu()"><span class="diamond"></span>Recuerdos</a></li>
+      <li><a href="#lista" onclick="toggleMenu()"><span class="diamond"></span>Regalos</a></li>
+      <li><a href="#confirmar" onclick="toggleMenu()"><span class="diamond"></span>Confirmar Asistencia</a></li>
+      <li><a href="#alergias" onclick="toggleMenu()"><span class="diamond"></span>Alergias</a></li>
     </ul>
   </nav>
 </div>
 
-<div class="petals" id="petals"></div>
-
 <div class="app">
 
-  <svg class="floral tl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-    <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-    <path d="M22 145 C 12 140, 2 142, -4 133" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="-6" cy="131" rx="10" ry="5" transform="rotate(24 -6 131)" fill="currentColor" fill-opacity=".45"/>
-    <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-    <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-    <circle cx="70" cy="12" r="2" fill="currentColor" fill-opacity=".4"/>
-  </svg>
-  <svg class="floral tr" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-    <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-    <path d="M22 145 C 12 140, 2 142, -4 133" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="-6" cy="131" rx="10" ry="5" transform="rotate(24 -6 131)" fill="currentColor" fill-opacity=".45"/>
-    <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-    <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-    <circle cx="70" cy="12" r="2" fill="currentColor" fill-opacity=".4"/>
-  </svg>
+  <!-- 1. HERO EDITORIAL -->
+  <section class="hero" id="inicio">
+    <img class="floral-spray hero-spray-left" src="img/floral-spray.png" alt="" aria-hidden="true">
+    <img class="floral-spray hero-spray-right" src="img/floral-spray.png" alt="" aria-hidden="true">
 
-  <!-- 1. HERO COVER -->
-  <div class="section-wrap" id="inicio" style="padding-top:1.2rem">
-    <div class="card-premium hero-card">
-      <svg class="floral tl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <img class="hero-monogram" src="img/monogram.png" alt="Monograma Gloria &amp; José">
-      <p class="hero-kicker">Nuestra Boda</p>
-      <h1 class="hero-names">Gloria <span class="hero-amp">&amp;</span> José</h1>
-      <p class="hero-date">31 • Julio • 2027 • Sevilla</p>
-      <p class="hero-quote">"El mejor capítulo de nuestra historia está a punto de comenzar... y nos haría muchísima ilusión compartirlo contigo."</p>
-      <div class="divider-gold" style="margin-top:1.8rem"><span class="line"></span><span class="icon">♦</span><span class="line"></span></div>
-    </div>
-  </div>
+    <img class="hero-monogram" src="img/monogram.png" alt="Monograma Gloria &amp; José">
+    <p class="hero-kicker">Nuestra Boda · Sevilla</p>
+    <h1 class="hero-names">Gloria<br><span class="hero-amp">&amp;</span>José</h1>
 
-  <!-- 2. CUENTA ATRÁS -->
-  <div class="section-wrap reveal" id="cuenta-atras">
-    <div class="card-premium">
-      <svg class="floral br" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
-        <p class="section-tag">Faltan Para Nuestro Gran Día</p>
-        <div class="hourglass" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12M6 21h12M7 3c0 5 4 6.5 5 8 1-1.5 5-3 5-8M7 21c0-5 4-6.5 5-8 1 1.5 5 3 5 8"/></svg>
-          <span class="hg-sand hg-sand-top"></span>
-          <span class="hg-sand hg-sand-bottom"></span>
-        </div>
-        <div class="divider-gold"><span class="line"></span><span class="icon">♥</span><span class="line"></span></div>
+    <div class="arch-frame">
+      <div class="arch-inner">
+        <img src="img/gran-dia-4.jpg" alt="Arco de entrada en acuarela de Hacienda El Triunfo, Sevilla">
       </div>
+    </div>
+
+    <div class="hero-date-row">
+      <span class="rule"></span>
+      <p class="hero-date">31 · Julio · 2027</p>
+      <span class="rule"></span>
+    </div>
+    <p class="hero-quote">«El mejor capítulo de nuestra historia está a punto de comenzar y nos hace muchísima ilusión compartirlo contigo.»</p>
+    <img class="floral-garland" src="img/floral-garland.png" alt="" aria-hidden="true">
+  </section>
+
+  <!-- 2. CUENTA ATRÁS (LÁMINA ESMERALDA ENMARCADA) -->
+  <div class="plate-wrap reveal" id="cuenta-atras" style="margin: 0.6rem 0 0;">
+    <section class="plate-emerald">
+      <div class="section-header" style="margin-bottom:1.4rem;">
+        <p class="section-tag">Cuenta Atrás</p>
+        <h2 class="section-title">Faltan para nuestro gran día</h2>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+      </div>
+
       <div class="countdown-grid">
         <div class="cd-box"><span class="cd-val" id="cd-days">0</span><span class="cd-lbl">Días</span></div>
         <div class="cd-box"><span class="cd-val" id="cd-hours">0</span><span class="cd-lbl">Horas</span></div>
-        <div class="cd-box"><span class="cd-val" id="cd-mins">0</span><span class="cd-lbl">Minutos</span></div>
-        <div class="cd-box"><span class="cd-val" id="cd-secs">0</span><span class="cd-lbl">Segundos</span></div>
+        <div class="cd-box"><span class="cd-val" id="cd-mins">0</span><span class="cd-lbl">Min</span></div>
+        <div class="cd-box"><span class="cd-val" id="cd-secs">0</span><span class="cd-lbl">Seg</span></div>
       </div>
-      <div style="text-align:center; margin-top:1rem;">
-        <button class="btn-gold" onclick="downloadICS()" style="font-size:0.66rem; padding:0.75rem 1.6rem;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Añadir a mi Calendario
-        </button>
-      </div>
-    </div>
+
+      <button class="btn-outline-gold" onclick="openModal('calendar-modal')" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Añadir a mi Calendario
+      </button>
+    </section>
   </div>
 
   <!-- 3. EL GRAN DÍA -->
-  <div class="section-wrap reveal" id="gran-dia">
-    <div class="card-premium">
-      <svg class="floral tl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
-        <p class="section-tag">Lugar &amp; Fecha</p>
-        <h2 class="section-title">El Gran Día</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon">♦</span><span class="line"></span></div>
-      </div>
+  <section class="section-open reveal" id="gran-dia" style="text-align:center;">
+    <div class="section-header">
+      <p class="section-tag">Lugar &amp; Fecha</p>
+      <h2 class="section-title">El Gran Día</h2>
+      <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+    </div>
 
-      <div class="details-list">
-        <div class="detail-item">
-          <div class="detail-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-          <div class="detail-title">Fecha</div>
-          <div class="detail-text">31 Julio 2027</div>
-        </div>
-        <div class="detail-item">
-          <div class="detail-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-          <div class="detail-title">Hora</div>
-          <div class="detail-text">20:30 H</div>
-        </div>
-        <div class="detail-item">
-          <div class="detail-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V10.5l8-6.5 8 6.5V21H4z"/><path d="M9.5 21v-6.5h5V21"/></svg></div>
-          <div class="detail-title">Lugar</div>
-          <div class="detail-text">Hacienda El Triunfo</div>
-        </div>
+    <div class="details-strip">
+      <div class="detail-item">
+        <div class="detail-title">Fecha</div>
+        <div class="detail-text">31 Jul 2027</div>
       </div>
-
-      <div class="venue-carousel" id="venue-carousel">
-        <div class="venue-slide" onclick="openLightbox('img/gran-dia-1.jpg')">
-          <img src="img/gran-dia-1.jpg" alt="Entrada de Hacienda El Triunfo, Espartinas, Sevilla">
-        </div>
-        <div class="venue-slide" onclick="openLightbox('img/gran-dia-2.jpg')">
-          <img src="img/gran-dia-2.jpg" alt="Patio con mesas altas de Hacienda El Triunfo">
-        </div>
-        <div class="venue-slide" onclick="openLightbox('img/gran-dia-3.jpg')">
-          <img src="img/gran-dia-3.jpg" alt="Jardines y mesas de Hacienda El Triunfo">
-        </div>
-        <div class="venue-slide" onclick="openLightbox('img/gran-dia-4.jpg')">
-          <img src="img/gran-dia-4.jpg" alt="Pérgola y acceso de Hacienda El Triunfo">
-        </div>
-        <div class="venue-slide" aria-hidden="true" onclick="openLightbox('img/gran-dia-1.jpg')">
-          <img src="img/gran-dia-1.jpg" alt="">
-        </div>
+      <div class="detail-item">
+        <div class="detail-title">Hora</div>
+        <div class="detail-text">20:30 H</div>
       </div>
-      <div class="venue-dots" id="venue-dots">
-        <span class="venue-dot active"></span>
-        <span class="venue-dot"></span>
-        <span class="venue-dot"></span>
-        <span class="venue-dot"></span>
-      </div>
-
-      <div style="text-align:center; margin-top:1.2rem;">
-        <a class="btn-gold" href="https://maps.google.com/?q=Hacienda+El+Triunfo+Espartinas+Sevilla" target="_blank">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg> Cómo Llegar • Ver en Mapa
-        </a>
+      <div class="detail-item">
+        <div class="detail-title">Lugar</div>
+        <div class="detail-text">Hacienda El Triunfo</div>
       </div>
     </div>
-  </div>
 
-  <!-- 4. HORARIOS -->
-  <div class="section-wrap reveal" id="horarios">
-    <div class="card-premium">
-      <svg class="floral tr" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
+    <div class="venue-carousel" id="venue-carousel">
+      <div class="venue-slide" onclick="openLightbox('img/gran-dia-1.jpg')">
+        <img src="img/gran-dia-1.jpg" loading="lazy" decoding="async" alt="Entrada de Hacienda El Triunfo, Espartinas, Sevilla">
+      </div>
+      <div class="venue-slide" onclick="openLightbox('img/gran-dia-2.jpg')">
+        <img src="img/gran-dia-2.jpg" loading="lazy" decoding="async" alt="Patio con mesas altas de Hacienda El Triunfo">
+      </div>
+      <div class="venue-slide" onclick="openLightbox('img/gran-dia-3.jpg')">
+        <img src="img/gran-dia-3.jpg" loading="lazy" decoding="async" alt="Jardines y mesas de Hacienda El Triunfo">
+      </div>
+      <div class="venue-slide" onclick="openLightbox('img/gran-dia-4.jpg')">
+        <img src="img/gran-dia-4.jpg" loading="lazy" decoding="async" alt="Pérgola y acceso de Hacienda El Triunfo">
+      </div>
+      <div class="venue-slide" aria-hidden="true" onclick="openLightbox('img/gran-dia-1.jpg')">
+        <img src="img/gran-dia-1.jpg" loading="lazy" decoding="async" alt="">
+      </div>
+    </div>
+    <div class="venue-dots" id="venue-dots">
+      <span class="venue-dot active"></span>
+      <span class="venue-dot"></span>
+      <span class="venue-dot"></span>
+      <span class="venue-dot"></span>
+    </div>
+    <p class="venue-caption">Hacienda El Triunfo · Espartinas, Sevilla</p>
+
+    <a class="btn-editorial" href="https://maps.google.com/?q=Hacienda+El+Triunfo+Espartinas+Sevilla" target="_blank" rel="noopener noreferrer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+      Cómo Llegar · Ver en Mapa
+    </a>
+  </section>
+
+  <!-- 4. HORARIOS (LÁMINA LINO LIMPIA) -->
+  <div class="plate-wrap reveal" id="horarios">
+    <section class="plate-linen">
+      <div class="section-header" style="margin-bottom:2rem;">
         <p class="section-tag">Cronograma</p>
         <h2 class="section-title">Horarios</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon">♦</span><span class="line"></span></div>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       </div>
-      <div class="schedule-list">
+
+      <div class="schedule-timeline">
         <div class="schedule-row">
-          <div class="schedule-time">20:30 h</div>
+          <div class="schedule-time">20:30</div>
+          <span class="schedule-node" aria-hidden="true"></span>
           <div class="schedule-info">
             <div class="event-title">Ceremonia</div>
             <div class="event-desc">Llegada de invitados y celebración</div>
           </div>
         </div>
         <div class="schedule-row">
-          <div class="schedule-time">21:30 h</div>
+          <div class="schedule-time">21:30</div>
+          <span class="schedule-node" aria-hidden="true"></span>
           <div class="schedule-info">
             <div class="event-title">Cóctel de Bienvenida</div>
             <div class="event-desc">Aperitivos en los jardines</div>
           </div>
         </div>
         <div class="schedule-row">
-          <div class="schedule-time">22:30 h</div>
+          <div class="schedule-time">22:30</div>
+          <span class="schedule-node" aria-hidden="true"></span>
           <div class="schedule-info">
             <div class="event-title">Cena</div>
             <div class="event-desc">Banquete al aire libre</div>
           </div>
         </div>
         <div class="schedule-row">
-          <div class="schedule-time">00:00 h</div>
+          <div class="schedule-time">00:00</div>
+          <span class="schedule-node" aria-hidden="true"></span>
           <div class="schedule-info">
             <div class="event-title">¡Empieza la Fiesta!</div>
             <div class="event-desc">Baile, música y barra libre</div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
-  <!-- 5. NUESTRA HISTORIA Y GALERÍA -->
-  <div class="section-wrap reveal" id="historia">
-    <div class="card-premium">
-      <svg class="floral bl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
-        <p class="section-tag">Los Hitos de Nuestro Camino</p>
-        <h2 class="section-title">Nuestra Historia</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon">♥</span><span class="line"></span></div>
-      </div>
+  <!-- 5. NUESTRA HISTORIA (MÁRGENES 100% DESPEJADOS) -->
+  <section class="section-open reveal" id="historia">
+    <div class="section-header" style="margin-bottom:1.6rem;">
+      <p class="section-tag">Los Hitos de Nuestro Camino</p>
+      <h2 class="section-title" style="margin-bottom:0.5rem;">Nuestra Historia</h2>
+      <img class="floral-garland" src="img/floral-garland.png" loading="lazy" decoding="async" style="max-width:180px;" alt="" aria-hidden="true">
+    </div>
 
-      <div class="timeline-grid">
-        <div class="timeline-card">
-          <div class="timeline-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-7.5 7-12a7 7 0 10-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg></div>
-          <div class="timeline-label">Nos Conocimos</div>
+    <div class="chapters-list">
+      <div class="chapter-row">
+        <div class="chapter-main">
+          <span class="chapter-num">I</span>
+          <span class="chapter-title">Nos Conocimos</span>
         </div>
-        <div class="timeline-card">
-          <div class="timeline-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 2.3 4 6 4c2 0 4 1.4 6 4 2-2.6 4-4 6-4 3.7 0 4.8 4 3.3 7.2C19 15.6 12 20 12 20z"/></svg></div>
-          <div class="timeline-label">Nos Enamoramos</div>
-        </div>
-        <div class="timeline-card">
-          <div class="timeline-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div>
-          <div class="timeline-label">Construimos Hogar</div>
-        </div>
-        <div class="timeline-card">
-          <div class="timeline-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="13" r="5.2"/><circle cx="15" cy="13" r="5.2"/></svg></div>
-          <div class="timeline-label">¡Nos Casamos!</div>
-        </div>
+        <span class="chapter-tag">Origen</span>
       </div>
-
-      <!-- Galería oculta: fotos actuales son placeholders, pendiente de fotos reales -->
-      <div class="gallery-grid" style="display:none;">
-        <div class="gallery-item" onclick="openLightbox('img/pro_photo_1.jpg')">
-          <img src="img/pro_photo_1.jpg" alt="Ramo de novia">
+      <div class="chapter-row">
+        <div class="chapter-main">
+          <span class="chapter-num">II</span>
+          <span class="chapter-title">Nos Enamoramos</span>
         </div>
-        <div class="gallery-item" onclick="openLightbox('img/pro_photo_2.jpg')">
-          <img src="img/pro_photo_2.jpg" alt="Pareja al atardecer">
+        <span class="chapter-tag">Historia</span>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-main">
+          <span class="chapter-num">III</span>
+          <span class="chapter-title">Construimos Hogar</span>
         </div>
-        <div class="gallery-item" onclick="openLightbox('img/pro_photo_3.jpg')">
-          <img src="img/pro_photo_3.jpg" alt="Alianzas de boda">
+        <span class="chapter-tag">Juntos</span>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-main">
+          <span class="chapter-num">IV</span>
+          <span class="chapter-title">¡Nos Casamos!</span>
         </div>
-        <div class="gallery-item" onclick="openLightbox('img/pro_photo_4.jpg')">
-          <img src="img/pro_photo_4.jpg" alt="Mesa de banquete">
-        </div>
+        <span class="chapter-tag">2027</span>
       </div>
     </div>
-  </div>
 
-  <!-- 6. CÓDIGO DE VESTIMENTA -->
-  <div class="section-wrap reveal" id="vestimenta">
-    <div class="card-premium vestimenta-box">
-      <svg class="floral tr" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
-        <p class="section-tag">Dress Code</p>
-        <h2 class="section-title">Código de Vestimenta</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon">♦</span><span class="line"></span></div>
+    <!-- Galería oculta: fotos actuales son placeholders, pendiente de fotos reales -->
+    <div class="gallery-grid" style="display:none;">
+      <div class="gallery-item" onclick="openLightbox('img/pro_photo_1.jpg')">
+        <img src="img/pro_photo_1.jpg" loading="lazy" decoding="async" alt="Ramo de novia">
       </div>
-
-      <div class="vestimenta-tag">ELEGANTE</div>
-
-      <div class="img-frame">
-        <img src="img/pro_dress_code.png" alt="Ilustración acuarela de vestido verde y esmoquin">
+      <div class="gallery-item" onclick="openLightbox('img/pro_photo_2.jpg')">
+        <img src="img/pro_photo_2.jpg" loading="lazy" decoding="async" alt="Pareja al atardecer">
       </div>
-
-      <p style="font-style:italic; font-size:1.05rem; color:var(--muted-text);">"Queremos veros deslumbrantes en nuestro gran día"</p>
+      <div class="gallery-item" onclick="openLightbox('img/pro_photo_3.jpg')">
+        <img src="img/pro_photo_3.jpg" loading="lazy" decoding="async" alt="Alianzas de boda">
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/pro_photo_4.jpg')">
+        <img src="img/pro_photo_4.jpg" loading="lazy" decoding="async" alt="Mesa de banquete">
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 7. RECUERDOS & QR -->
-  <div class="section-wrap reveal" id="recuerdos">
-    <div class="card-premium" style="text-align:center;">
-      <svg class="floral tl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
+  <!-- 6. CÓDIGO DE VESTIMENTA (ACUARELA + EUCALIPTO) -->
+  <section class="vestimenta-box reveal" id="vestimenta">
+    <img class="floral-spray dress-spray-left" src="img/floral-spray.png" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="floral-spray dress-spray-right" src="img/floral-spray.png" loading="lazy" decoding="async" alt="" aria-hidden="true">
+
+    <div class="section-header" style="margin-bottom:1.3rem;">
+      <p class="section-tag">Dress Code</p>
+      <h2 class="section-title">Código de Vestimenta</h2>
+      <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+    </div>
+
+    <div class="vestimenta-tag">Etiqueta · Elegante</div>
+
+    <div class="dress-art">
+      <img src="img/pro_dress_code.png" loading="lazy" decoding="async" alt="Ilustración acuarela de vestido verde y esmoquin">
+    </div>
+
+    <p class="vestimenta-note">«Queremos veros deslumbrantes en nuestro gran día.»</p>
+  </section>
+
+  <!-- 7. RECUERDOS, REGALOS & SOLO ADULTOS -->
+  <section class="section-open stacked-editorial reveal">
+    <!-- Recuerdos & QR -->
+    <div id="recuerdos">
+      <div class="section-header" style="margin-bottom:1.2rem;">
         <p class="section-tag">Tus Fotos &amp; Vídeos</p>
         <h2 class="section-title">Comparte tus Recuerdos</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon">♦</span><span class="line"></span></div>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       </div>
-      <p style="font-size:1.05rem; color:var(--body-text); margin-bottom:1.2rem;">
+
+      <p class="editorial-copy">
         Queremos revivir este día único a través de vuestros ojos. El día de la boda, escanea el código o pulsa el botón para subir tus fotos y vídeos al momento.
       </p>
 
-      <div class="qr-wrap" id="qr-wrap" style="background:var(--bg-cream); padding:1.2rem; border-radius:18px; border:1px solid var(--border-gold); display:inline-block; margin-bottom:1.2rem; box-shadow:0 4px 12px rgba(0,0,0,0.05)">
-        <div id="qr-canvas" role="img" aria-label="Código QR para subir tus fotos y vídeos" style="width:140px; height:140px;"></div>
+      <div class="qr-wrap" id="qr-wrap">
+        <div id="qr-canvas" role="img" aria-label="Código QR para subir tus fotos y vídeos"></div>
         <div class="qr-lock-overlay" id="qr-lock-overlay">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
           <span>Disponible el<br>31 de Julio de 2027</span>
         </div>
       </div>
 
-      <div>
-        <button class="btn-gold" id="upload-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> <span id="upload-btn-label">Subir Fotos y Vídeos</span>
+      <div class="recuerdos-actions">
+        <button class="btn-editorial" id="upload-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          <span id="upload-btn-label">Subir Fotos y Vídeos</span>
         </button>
         <input type="file" id="upload-input" multiple accept="image/*,video/*" style="display:none">
-      </div>
-      <div style="margin-top:0.8rem;">
-        <a class="btn-gold" id="gallery-link" href="galeria.html">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 14l4.5-4.5a2 2 0 0 1 2.8 0L15 14"/><circle cx="9" cy="9" r="1.2"/></svg> Ver Galería
+        <a class="btn-outline-dark" id="gallery-link" href="galeria.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4.5-4.5a2 2 0 0 1 2.8 0L15 15"/><circle cx="9" cy="10" r="1.2"/></svg>
+          Ver Galería →
         </a>
       </div>
     </div>
-  </div>
 
-  <!-- 8. LISTA DE BODAS / REGALOS -->
-  <div class="section-wrap reveal" id="lista">
-    <div class="card-premium" style="text-align:center;">
-      <svg class="floral br" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
-        <h2 class="section-title">¡Compartir Contigo Este Momento es Nuestro Mejor Regalo!</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 9h16v4H4z"/><path d="M12 9v11M12 9c-1.5-3-5-3-5-.5S9 9 12 9zm0 0c1.5-3 5-3 5-.5S15 9 12 9z"/></svg></span><span class="line"></span></div>
+    <div class="stacked-divider" aria-hidden="true"></div>
+
+    <!-- Regalos -->
+    <div id="lista">
+      <div class="section-header" style="margin-bottom:1.1rem;">
+        <p class="section-tag">Un Detalle</p>
+        <h2 class="section-title">Nuestro Mejor Regalo</h2>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       </div>
-      <p style="font-size:1.08rem; color:var(--body-text); margin-bottom:1.4rem;">
-        Pero si quieres tener un pequeño detalle con nosotros, aquí abajo puedes consultar nuestros datos de cuenta:
+      <p class="editorial-copy">
+        Compartir contigo este momento es nuestro mayor regalo. Si además deseas tener un detalle con nosotros, puedes consultar aquí nuestros datos de cuenta.
       </p>
-      <button class="btn-gold" onclick="openModal('iban-modal')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 9h16v4H4z"/><path d="M12 9v11M12 9c-1.5-3-5-3-5-.5S9 9 12 9zm0 0c1.5-3 5-3 5-.5S15 9 12 9z"/></svg> Consultar Datos de Cuenta
+      <button class="btn-outline-dark" onclick="openModal('iban-modal')" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="16" height="11" rx="1"/><path d="M4 8h16v4H4z"/><path d="M12 8v11M12 8c-1.5-3-5-3-5-.5S9 8 12 8zm0 0c1.5-3 5-3 5-.5S15 8 12 8z"/></svg>
+        Consultar Datos de Cuenta
       </button>
     </div>
-  </div>
 
-  <!-- 9. SOLO ADULTOS -->
-  <div class="section-wrap reveal">
-    <div class="card-premium" style="text-align:center; padding:1.8rem 1.4rem;">
-      <svg class="floral tl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <h3 style="font-family:'Cinzel',serif; color:var(--emerald); font-size:1.2rem; margin:0.4rem 0;">Solo Adultos</h3>
-      <div class="divider-gold"><span class="line"></span><span class="icon">♥</span><span class="line"></span></div>
-      <p style="font-size:0.98rem; color:var(--muted-text); max-width:340px; margin:0 auto 0.9rem;">
-        Aunque adoramos a los más pequeños, en esta ocasión hemos decidido celebrar este día en un ambiente solo para adultos.
-      </p>
-      <p style="font-size:0.98rem; color:var(--muted-text); max-width:340px; margin:0 auto;">
-        Esperamos que comprendáis nuestra decisión y que disfrutéis de una noche inolvidable con nosotros.
+    <div class="stacked-divider" aria-hidden="true"></div>
+
+    <!-- Solo Adultos -->
+    <div class="adults-note">
+      <p class="section-tag">Celebración Solo Adultos</p>
+      <p>
+        Aunque adoramos a los más pequeños, en esta ocasión celebraremos este día en un ambiente solo para adultos. Esperamos que comprendáis nuestra decisión y que disfrutéis de una noche inolvidable con nosotros.
       </p>
     </div>
-  </div>
 
-  <!-- 10. CONFIRMAR ASISTENCIA (RSVP) -->
-  <div class="section-wrap reveal" id="confirmar">
-    <div class="card-premium">
-      <svg class="floral tr" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
+    <img class="floral-garland" src="img/floral-garland.png" loading="lazy" decoding="async" style="max-width:190px; margin-top:2.8rem;" alt="" aria-hidden="true">
+  </section>
+
+  <!-- 8. CONFIRMAR ASISTENCIA & ALERGIAS (LÁMINAS DE LINO LIMPIAS) -->
+  <div class="plate-wrap reveal" style="display:flex; flex-direction:column; gap:1.5rem;">
+    <!-- RSVP -->
+    <section class="plate-linen" id="confirmar">
+      <div class="section-header" style="margin-bottom:1.1rem;">
         <p class="section-tag">Tu Respuesta Es Importante</p>
-        <h2 class="section-title">Confirma Tu Asistencia</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="line"></span></div>
+        <h2 class="section-title">Confirma tu Asistencia</h2>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       </div>
-      <p style="text-align:center; font-size:1.05rem; color:var(--body-text); margin-bottom:1.2rem;">
+      <p class="editorial-copy" style="text-align:center; margin-bottom:0.8rem;">
         Nos hará muy felices contar contigo en nuestro gran día. Por favor, confirma tu asistencia aquí abajo:
       </p>
+
       <form class="form-card" id="rsvp-form" novalidate>
         <div class="form-field">
           <label class="form-label" for="rsvp-nombre">Tu nombre</label>
-          <input type="text" id="rsvp-nombre" name="nombre" class="form-input" required>
+          <input type="text" id="rsvp-nombre" name="nombre" class="form-input" placeholder="Ej. Laura Fernández" required>
         </div>
         <div class="form-field">
           <label class="form-label">¿Asistirás?</label>
           <div class="form-radio-group">
-            <label class="form-radio-option"><input type="radio" name="asiste" value="si" checked> Sí, allí estaré</label>
-            <label class="form-radio-option"><input type="radio" name="asiste" value="no"> No podré ir</label>
+            <label class="form-radio-option">
+              <input type="radio" name="asiste" value="si" checked>
+              <span class="radio-title">Sí, allí estaré</span>
+              <span class="radio-sub">¡Qué ganas!</span>
+            </label>
+            <label class="form-radio-option">
+              <input type="radio" name="asiste" value="no">
+              <span class="radio-title">No podré ir</span>
+              <span class="radio-sub">Os acompaño</span>
+            </label>
           </div>
         </div>
         <div class="form-field">
@@ -1391,33 +2068,23 @@
       </form>
       <p class="wa-inline-links">
         ¿Prefieres avisarnos por WhatsApp?
-        <a href="https://wa.me/34646269513?text=Hola%20Gloria%2C%20confirmo%20mi%20asistencia%20a%20vuestra%20boda%20el%2031%20de%20julio%20de%202027." target="_blank">Escribir a Gloria</a>
+        <a href="https://wa.me/34646269513?text=Hola%20Gloria%2C%20confirmo%20mi%20asistencia%20a%20vuestra%20boda%20el%2031%20de%20julio%20de%202027." target="_blank" rel="noopener noreferrer">Escribir a Gloria</a>
         ·
-        <a href="https://wa.me/34658898406?text=Hola%20Jos%C3%A9%2C%20confirmo%20mi%20asistencia%20a%20vuestra%20boda%20el%2031%20de%20julio%20de%202027." target="_blank">Escribir a José</a>
+        <a href="https://wa.me/34658898406?text=Hola%20Jos%C3%A9%2C%20confirmo%20mi%20asistencia%20a%20vuestra%20boda%20el%2031%20de%20julio%20de%202027." target="_blank" rel="noopener noreferrer">Escribir a José</a>
       </p>
-    </div>
-  </div>
+    </section>
 
-  <!-- 10.5 ALERGIAS E INTOLERANCIAS -->
-  <div class="section-wrap reveal" id="alergias">
-    <div class="card-premium">
-      <svg class="floral br" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-        <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-        <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-        <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-      </svg>
-      <div class="section-header">
+    <!-- Alergias -->
+    <section class="plate-linen" id="alergias">
+      <div class="section-header" style="margin-bottom:1.1rem;">
         <p class="section-tag">Tu Bienestar Nos Importa</p>
         <h2 class="section-title">Alergias e Intolerancias</h2>
-        <div class="divider-gold"><span class="line"></span><span class="icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4"/><path d="M12 16h.01"/></svg></span><span class="line"></span></div>
+        <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       </div>
-      <p style="text-align:center; font-size:1.05rem; color:var(--body-text); margin-bottom:1.2rem;">
+      <p class="editorial-copy" style="text-align:center; margin-bottom:0.8rem;">
         Queremos que disfrutéis del menú sin preocupaciones. Cuéntanos aquí si tú o alguno de tus acompañantes tenéis alguna alergia o intolerancia alimentaria:
       </p>
+
       <form class="form-card" id="alergenos-form" novalidate>
         <div class="form-field">
           <label class="form-label" for="alergenos-nombre">Nombre de la persona</label>
@@ -1426,12 +2093,12 @@
         <div class="form-field">
           <label class="form-label">Tipo de alergia o intolerancia</label>
           <div class="form-checkbox-group">
-            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Gluten"> Gluten</label>
-            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Lactosa"> Lactosa</label>
-            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Frutos secos"> Frutos secos</label>
-            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Marisco o pescado"> Marisco o pescado</label>
-            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Huevo"> Huevo</label>
-            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Otros" id="alergenos-otros-checkbox"> Otros</label>
+            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Gluten">Gluten</label>
+            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Lactosa">Lactosa</label>
+            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Frutos secos">Frutos secos</label>
+            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Marisco o pescado">Marisco o pescado</label>
+            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Huevo">Huevo</label>
+            <label class="form-checkbox-option"><input type="checkbox" name="tipos" value="Otros" id="alergenos-otros-checkbox">Otros</label>
           </div>
         </div>
         <div class="form-field">
@@ -1443,77 +2110,76 @@
       </form>
       <p class="wa-inline-links">
         ¿Prefieres avisarnos por WhatsApp?
-        <a href="https://wa.me/34646269513?text=Hola%20Gloria%2C%20quiero%20avisaros%20de%20una%20alergia%20o%20intolerancia%20alimentaria%20para%20la%20boda%3A%20" target="_blank">Escribir a Gloria</a>
+        <a href="https://wa.me/34646269513?text=Hola%20Gloria%2C%20quiero%20avisaros%20de%20una%20alergia%20o%20intolerancia%20alimentaria%20para%20la%20boda%3A%20" target="_blank" rel="noopener noreferrer">Escribir a Gloria</a>
         ·
-        <a href="https://wa.me/34658898406?text=Hola%20Jos%C3%A9%2C%20quiero%20avisaros%20de%20una%20alergia%20o%20intolerancia%20alimentaria%20para%20la%20boda%3A%20" target="_blank">Escribir a José</a>
+        <a href="https://wa.me/34658898406?text=Hola%20Jos%C3%A9%2C%20quiero%20avisaros%20de%20una%20alergia%20o%20intolerancia%20alimentaria%20para%20la%20boda%3A%20" target="_blank" rel="noopener noreferrer">Escribir a José</a>
       </p>
-    </div>
+    </section>
   </div>
 
-  <!-- 11. CIERRE Y PIE DE PÁGINA -->
-  <div class="section-wrap reveal" style="text-align:center; margin-top:1rem; padding-bottom:3rem;">
-    <div class="card-premium" style="background:transparent; border:none; box-shadow:none;">
-      <p style="font-style:italic; font-size:1.2rem; color:var(--body-text); margin-bottom:1rem;">
-        "La vida está hecha de momentos... y este será uno de los más importantes de la nuestra. Gracias por acompañarnos."
-      </p>
-      <p style="font-family:'Alex Brush',cursive; font-size:3.2rem; color:var(--gold-dark); margin:0.5rem 0;">
-        Gloria <span style="font-family:'Cinzel',serif; font-weight:500; font-size:0.7em; vertical-align:0.08em; margin:0 0.06em; color:var(--gold-dark);">&amp;</span> José
-      </p>
-      <div class="divider-gold"><span class="line"></span><span class="icon">♥</span><span class="line"></span></div>
-      <p style="font-family:'Montserrat',sans-serif; font-size:0.65rem; letter-spacing:0.2em; color:var(--gold-dark); text-transform:uppercase; margin-top:1.5rem;">
-        ¡OS ESPERAMOS!
-      </p>
-    </div>
-  </div>
+  <!-- 9. CIERRE DE PAPEL Y ACUARELA -->
+  <footer class="site-footer reveal">
+    <img class="floral-spray footer-spray-left" src="img/floral-spray.png" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="floral-spray footer-spray-right" src="img/floral-spray.png" loading="lazy" decoding="async" alt="" aria-hidden="true">
 
-  <svg class="floral bl" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-    <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-    <path d="M22 145 C 12 140, 2 142, -4 133" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="-6" cy="131" rx="10" ry="5" transform="rotate(24 -6 131)" fill="currentColor" fill-opacity=".45"/>
-    <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-    <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-    <circle cx="70" cy="12" r="2" fill="currentColor" fill-opacity=".4"/>
-  </svg>
-  <svg class="floral br" viewBox="-15 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M15 175 C 25 140, 20 105, 38 72 C 52 48, 48 22, 62 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M38 72 C 48 64, 62 62, 70 50" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="74" cy="47" rx="11" ry="5.5" transform="rotate(-32 74 47)" fill="currentColor" fill-opacity=".5"/>
-    <path d="M28 112 C 38 104, 52 102, 60 90" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="64" cy="87" rx="10" ry="5" transform="rotate(-28 64 87)" fill="currentColor" fill-opacity=".45"/>
-    <path d="M22 145 C 12 140, 2 142, -4 133" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="-6" cy="131" rx="10" ry="5" transform="rotate(24 -6 131)" fill="currentColor" fill-opacity=".45"/>
-    <circle cx="62" cy="4" r="3.2" fill="currentColor" fill-opacity=".65"/>
-    <circle cx="54" cy="13" r="2.2" fill="currentColor" fill-opacity=".5"/>
-    <circle cx="70" cy="12" r="2" fill="currentColor" fill-opacity=".4"/>
-  </svg>
+    <img class="floral-garland" src="img/floral-garland.png" loading="lazy" decoding="async" style="max-width:215px;" alt="" aria-hidden="true">
+    <p class="footer-quote">
+      «La vida está hecha de momentos… y este será uno de los más importantes de la nuestra. Gracias por acompañarnos.»
+    </p>
+    <p class="footer-names">
+      Gloria <span class="amp">&amp;</span> José
+    </p>
+  </footer>
+  <div class="footer-colophon">¡Os esperamos! · 31 Julio 2027 · Sevilla</div>
 
 </div>
 
-<!-- ══ MODAL DE DATOS IBAN ═══════════════════════════ -->
-<div class="modal-overlay" id="iban-modal">
+<!-- ══ MODAL DE CALENDARIO ═══════════════════════════ -->
+<div class="modal-overlay" id="calendar-modal" onclick="if(event.target===this) closeModal('calendar-modal')">
   <div class="modal-card">
-    <button class="modal-close" onclick="closeModal('iban-modal')">✕</button>
-    <div class="section-header" style="margin-bottom:1rem;">
-      <p class="section-tag">Datos Bancarios</p>
-      <h3 class="section-title" style="font-size:1.4rem">Número de Cuenta</h3>
+    <button class="modal-close" onclick="closeModal('calendar-modal')" type="button" aria-label="Cerrar">✕</button>
+    <div class="section-header" style="margin-bottom:0.9rem;">
+      <p class="section-tag">Guardar la Fecha</p>
+      <h3 class="section-title" style="font-size:1.45rem; margin-bottom:0.65rem;">Añadir al Calendario</h3>
+      <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
     </div>
-    <p style="font-size:0.95rem; color:var(--body-text);">Titulares: Gloria Garcia De Sardi &amp; José Gonzalez Ufano </p>
+    <p style="font-size:1rem; color:var(--body); margin-bottom:1.4rem;">31 de julio de 2027 · 20:30 h · Hacienda El Triunfo</p>
+    <div style="display:flex; flex-direction:column; gap:0.7rem;">
+      <a class="btn-editorial" style="width:100%;" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20Gloria%20%26%20Jos%C3%A9&dates=20270731T183000Z/20270801T040000Z&details=%C2%A1Nos%20casamos!%20Acomp%C3%A1%C3%B1anos%20a%20celebrar%20nuestra%20boda%20en%20Hacienda%20El%20Triunfo%2C%20Espartinas%2C%20Sevilla.&location=Hacienda%20El%20Triunfo%2C%20Espartinas%2C%20Sevilla" target="_blank" rel="noopener noreferrer" onclick="closeModal('calendar-modal')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Google Calendar
+      </a>
+      <button class="btn-outline-dark" style="width:100%;" onclick="downloadICS(); closeModal('calendar-modal')" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Apple / Outlook (.ics)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL DE DATOS IBAN ═══════════════════════════ -->
+<div class="modal-overlay" id="iban-modal" onclick="if(event.target===this) closeModal('iban-modal')">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('iban-modal')" type="button" aria-label="Cerrar">✕</button>
+    <div class="section-header" style="margin-bottom:0.9rem;">
+      <p class="section-tag">Datos Bancarios</p>
+      <h3 class="section-title" style="font-size:1.45rem; margin-bottom:0.65rem;">Número de Cuenta</h3>
+      <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+    </div>
+    <p style="font-size:1rem; color:var(--body);">Titulares: Gloria García de Sardi y José González Ufano</p>
     <div class="iban-code" id="iban-text">ES5415830001189161057017</div>
-    <button class="btn-gold" onclick="copyIBAN()" style="font-size:0.7rem; padding:0.75rem 1.6rem;">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/></svg> Copiar IBAN
+    <button class="btn-editorial" id="copy-iban-btn" onclick="copyIBAN()" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/></svg>
+      <span id="copy-iban-label">Copiar IBAN</span>
     </button>
   </div>
 </div>
 
 <!-- ══ MODAL DE LIGHTBOX DE FOTOS ════════════════════ -->
 <div class="modal-overlay" id="lightbox-modal" onclick="closeModal('lightbox-modal')">
-  <div class="modal-card" style="padding:0.8rem; background:transparent; box-shadow:none; max-width:440px;" onclick="event.stopPropagation()">
-    <img id="lightbox-img" src="" alt="Vista previa de foto" style="width:100%; border-radius:18px; display:block; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
-    <button class="btn-gold" onclick="closeModal('lightbox-modal')" style="margin-top:1rem; font-size:0.7rem; padding:0.6rem 1.4rem;">
+  <div class="modal-card lightbox-card" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="Vista previa de foto">
+    <button class="btn-outline-gold" onclick="closeModal('lightbox-modal')" type="button" style="margin-top:1rem;">
       Cerrar
     </button>
   </div>
@@ -1524,14 +2190,30 @@
 <script src="js/forms.js"></script>
 <script>
   // ── PANTALLA DE APERTURA ───────────────────────────
+  let invitationOpened = false;
   function openInvitation(skipAnimation) {
+    if (invitationOpened && !skipAnimation) return;
+    invitationOpened = true;
+
     const gate = document.getElementById('gate');
     const card = gate.querySelector('.envelope-card');
+    const app = document.querySelector('.app');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bgMusic = document.getElementById('bg-music');
+
+    // Arrancar audio de forma síncrona dentro del gesto de clic (mejor compatibilidad iOS Safari)
+    if (!skipAnimation && bgMusic && musicOn) {
+      bgMusic.play().catch(e => console.log('Autoplay audio:', e));
+    }
 
     const finish = () => {
       gate.classList.add('closed');
       document.body.style.overflow = '';
+
+      if (app && !skipAnimation && !reduceMotion) {
+        app.classList.add('hero-arriving');
+        app.addEventListener('animationend', () => app.classList.remove('hero-arriving'), { once: true });
+      }
 
       if (location.hash) {
         try {
@@ -1540,8 +2222,7 @@
         } catch (e) { /* hash no es un selector válido, ignorar */ }
       }
 
-      const bgMusic = document.getElementById('bg-music');
-      if (bgMusic && musicOn) {
+      if (bgMusic && musicOn && bgMusic.paused) {
         bgMusic.play().catch(e => console.log('Autoplay audio:', e));
       }
     };
@@ -1549,14 +2230,12 @@
     if (skipAnimation || reduceMotion) {
       finish();
     } else {
-      // Abre la solapa del sobre y muestra la información completa; tras una pausa
-      // para poder leerla, se revela la invitación digital.
       card.classList.add('opening');
-      setTimeout(finish, 4300);
+      setTimeout(finish, 1850);
     }
   }
 
-  // Si se llega desde subir.html (?open=1), saltar la portada y abrir directo.
+  // Si se llega desde subir.html o galeria.html (?open=1), saltar la portada y abrir directo.
   window.addEventListener('DOMContentLoaded', () => {
     if (new URLSearchParams(location.search).has('open')) {
       openInvitation(true);
@@ -1564,58 +2243,58 @@
   });
   document.body.style.overflow = 'hidden';
 
-  // ── PÉTALOS FLOTANTES ──────────────────────────────
-  const petalsWrap = document.getElementById('petals');
-  for (let i = 0; i < 12; i++) {
-    const p = document.createElement('div');
-    p.className = 'petal';
-    p.style.left = (Math.random() * 100) + '%';
-    p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
-    p.style.animationDuration = (12 + Math.random() * 10) + 's';
-    p.style.animationDelay = (-Math.random() * 15) + 's';
-    petalsWrap.appendChild(p);
-  }
-
-  // ── RELEJ DE CUENTA ATRÁS ──────────────────────────
+  // ── RELOJ DE CUENTA ATRÁS ──────────────────────────
   function updateCountdown() {
     const target = new Date('2027-07-31T20:30:00');
     const now = new Date();
     const diff = target - now;
 
     if (diff <= 0) {
-      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '0');
+      ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+        document.getElementById(id).textContent = '0';
+      });
       return;
     }
 
+    const pad = n => String(n).padStart(2, '0');
     document.getElementById('cd-days').textContent  = Math.floor(diff / 86400000);
-    document.getElementById('cd-hours').textContent = Math.floor((diff % 86400000) / 3600000);
-    document.getElementById('cd-mins').textContent  = Math.floor((diff % 3600000) / 60000);
-    document.getElementById('cd-secs').textContent  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+    document.getElementById('cd-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // ── GENERADOR Y DESCARGA DE ARCHIVO .ICS ────────────
+  // ── GENERADOR Y DESCARGA DE ARCHIVO .ICS (RFC 5545) ──
   function downloadICS() {
-    const icsData = 
-`BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Boda Gloria y Jose//ES
-BEGIN:VEVENT
-SUMMARY:Boda Gloria & José 💍
-DESCRIPTION:¡Nos casamos! Acompáñanos a celebrar nuestra boda en Hacienda El Triunfo, Espartinas, Sevilla.
-LOCATION:Hacienda El Triunfo, Espartinas, Sevilla
-DTSTART:20270731T183000Z
-DTEND:20270801T040000Z
-END:VEVENT
-END:VCALENDAR`;
+    const dtstamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const icsData = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Boda Gloria y Jose//ES',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:boda-gloria-jose-2027@invitacion',
+      'DTSTAMP:' + dtstamp,
+      'SUMMARY:Boda Gloria & José 💍',
+      'DESCRIPTION:¡Nos casamos! Acompáñanos a celebrar nuestra boda en Hacienda El Triunfo\\, Espartinas\\, Sevilla.',
+      'LOCATION:Hacienda El Triunfo\\, Espartinas\\, Sevilla',
+      'DTSTART:20270731T183000Z',
+      'DTEND:20270801T040000Z',
+      'END:VEVENT',
+      'END:VCALENDAR',
+      ''
+    ].join('\r\n');
     const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
+    link.href = url;
     link.setAttribute('download', 'Boda_Gloria_y_Jose_2027.ics');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => window.URL.revokeObjectURL(url), 1000);
   }
 
   // ── REVEAL ON SCROLL ───────────────────────────────
@@ -1627,7 +2306,7 @@ END:VCALENDAR`;
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
   reveals.forEach(r => io.observe(r));
 
   // ── BARRA DE PROGRESO DE LECTURA ───────────────────
@@ -1637,7 +2316,7 @@ END:VCALENDAR`;
     const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
     progress.style.width = (isFinite(scrolled) ? scrolled : 0) + '%';
   }
-  document.addEventListener('scroll', updateProgress);
+  document.addEventListener('scroll', updateProgress, { passive: true });
 
   // ── CONTROL DE MENÚ DESLIZABLE ─────────────────────
   const navOverlay = document.getElementById('nav-overlay');
@@ -1652,12 +2331,35 @@ END:VCALENDAR`;
   function closeModal(id) {
     document.getElementById(id).classList.remove('active');
   }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal('calendar-modal');
+      closeModal('iban-modal');
+      closeModal('lightbox-modal');
+      navOverlay.classList.remove('open');
+    }
+  });
+
+  let ibanResetTimer = null;
   function copyIBAN() {
-    const text = document.getElementById('iban-text').textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      alert('¡IBAN copiado al portapapeles!');
-    });
+    const text = document.getElementById('iban-text').textContent.trim();
+    const label = document.getElementById('copy-iban-label');
+    const setFeedback = (msg) => {
+      if (!label) return;
+      label.textContent = msg;
+      clearTimeout(ibanResetTimer);
+      ibanResetTimer = setTimeout(() => { label.textContent = 'Copiar IBAN'; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => setFeedback('¡IBAN copiado!'),
+        () => setFeedback('Selecciona y copia el IBAN')
+      );
+    } else {
+      setFeedback('Selecciona y copia el IBAN');
+    }
   }
+
   function openLightbox(src) {
     document.getElementById('lightbox-img').src = src;
     openModal('lightbox-modal');
@@ -1668,9 +2370,8 @@ END:VCALENDAR`;
     const carousel = document.getElementById('venue-carousel');
     const dots = document.querySelectorAll('#venue-dots .venue-dot');
     if (!carousel || !dots.length) return;
-    const total = dots.length; // slides reales (el carrusel tiene 1 clon extra del primero al final para el loop)
+    const total = dots.length;
 
-    // Al llegar al clon final, salta sin animación al slide real 0 (mismo aspecto visual, salto invisible)
     let settleTimer;
     carousel.addEventListener('scroll', () => {
       const idx = Math.round(carousel.scrollLeft / carousel.clientWidth);
@@ -1685,13 +2386,11 @@ END:VCALENDAR`;
     }, { passive: true });
 
     dots.forEach((d, i) => {
-      d.style.cursor = 'pointer';
       d.addEventListener('click', () => {
         carousel.scrollTo({ left: i * carousel.clientWidth, behavior: 'smooth' });
       });
     });
 
-    // Autoplay: avanza sola siempre hacia la derecha (incluso de la última a la primera), se pausa si el usuario interactúa
     const AUTOPLAY_MS = 4500;
     let autoplayTimer = null;
     function nextSlide() {
@@ -1743,11 +2442,10 @@ END:VCALENDAR`;
     const qr = qrcode(0, 'M');
     qr.addData(qrUrl);
     qr.make();
-    qrCanvas.innerHTML = qr.createSvgTag(4, 8).replace(/fill="black"/, 'fill="#1a382b"');
+    qrCanvas.innerHTML = qr.createSvgTag(4, 8).replace(/fill="black"/, 'fill="#163024"');
   })();
 
-  // ── SUBIDA DE ARCHIVOS: envío al webhook de n8n ────
-  // Lógica compartida con subir.html — ver js/upload.js
+  // ── SUBIDA DE ARCHIVOS: envío directo al media-service ──
   initUploadFlow({
     buttonId: 'upload-btn',
     inputId: 'upload-input',
@@ -1757,7 +2455,6 @@ END:VCALENDAR`;
   });
 
   // ── FORMULARIO DE ASISTENCIA: envío al webhook de n8n ──
-  // Lógica compartida en js/forms.js
   initRsvpForm({
     formId: 'rsvp-form',
     statusId: 'rsvp-status',
@@ -1767,7 +2464,6 @@ END:VCALENDAR`;
   });
 
   // ── FORMULARIO DE ALERGIAS: envío al webhook de n8n ────
-  // Lógica compartida en js/forms.js
   initAlergenosForm({
     formId: 'alergenos-form',
     statusId: 'alergenos-status',
@@ -1776,21 +2472,22 @@ END:VCALENDAR`;
     detalleFieldId: 'alergenos-detalle'
   });
 
-  // ── EASTER EGG: 3 toques en el monograma del inicio ────
+  // ── EASTER EGG: 5 toques rápidos en el monograma del inicio ──
   (function initHeroMonogramEasterEgg() {
     const monogram = document.querySelector('.hero-monogram');
     if (!monogram) return;
-    const DASHBOARD_URL = 'https://n8n.ivangonzalez.cloud/webhook/boda-admin';
-    const TAP_WINDOW_MS = 1200;
+    const DASHBOARD_URL = 'admin.html';
+    const REQUIRED_TAPS = 5;
+    const TAP_WINDOW_MS = 2000;
     let tapCount = 0;
     let resetTimeoutId = null;
 
     monogram.addEventListener('click', () => {
       tapCount++;
       if (resetTimeoutId) clearTimeout(resetTimeoutId);
-      if (tapCount >= 3) {
+      if (tapCount >= REQUIRED_TAPS) {
         tapCount = 0;
-        window.open(DASHBOARD_URL, '_blank');
+        window.location.href = DASHBOARD_URL;
         return;
       }
       resetTimeoutId = setTimeout(() => { tapCount = 0; }, TAP_WINDOW_MS);
@@ -1817,8 +2514,8 @@ END:VCALENDAR`;
   }
 </script>
 
-<!-- REPRODUCTOR DE MÚSICA DE FONDO -->
-<audio id="bg-music" loop preload="auto">
+<!-- REPRODUCTOR DE MÚSICA DE FONDO (carga diferida hasta interacción) -->
+<audio id="bg-music" loop preload="none">
   <source src="img/Ed%20Sheeran%20-%20Perfect%20(Official%20Music%20Video).mp3" type="audio/mpeg">
 </audio>
 

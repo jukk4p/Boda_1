@@ -6,83 +6,174 @@
 <meta name="description" content="Galería de fotos y vídeos de la boda de Gloria y José">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <title>Galería · Boda Gloria y José</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page:       #ebe6da;
-    --paper:      #fbf9f4;
-    --ink:        #1a382b;
-    --ink-deep:   #12281e;
-    --ink-soft:   #4f6f5c;
-    --gold:       #c9a063;
-    --gold-soft:  #e2c290;
-    --gold-text:  #9e773b;
-    --charcoal:   #231f1a;
-    --muted:      #7a7267;
-    --mist:       #e8e2d3;
+    --paper:         #fbf8f2;
+    --linen:         #f4efe4;
+    --emerald:       #163024;
+    --emerald-deep:  #10241b;
+    --gold:          #c59b57;
+    --gold-light:    #e2c896;
+    --gold-dark:     #8f6a2e;
+    --ink:           #221e19;
+    --body:          #4a433a;
+    --muted:         #766d62;
+    --hairline:      rgba(197, 155, 87, 0.40);
+    --hairline-soft: rgba(197, 155, 87, 0.22);
+    --mist:          #e8e0cf;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { overflow-x: hidden; }
   body {
     font-family: 'Montserrat', sans-serif;
-    background:
-      radial-gradient(ellipse 70% 40% at 50% 0%, rgba(201, 160, 99, 0.12) 0%, transparent 60%),
-      var(--page);
-    color: var(--charcoal);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(197, 155, 87, 0.11) 0%, transparent 65%),
+      radial-gradient(ellipse 65% 40% at 15% 80%, rgba(22, 48, 36, 0.03) 0%, transparent 65%);
+    color: var(--ink);
     min-height: 100vh;
-    padding: 2.4rem 1.2rem 4rem;
+    padding: 2.6rem 1.25rem 4.2rem;
     -webkit-font-smoothing: antialiased;
   }
-  .page-frame { max-width: 1100px; margin: 0 auto; }
+  .page-frame { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
 
-  /* ── Cabecera ── */
-  .site-header { max-width: 640px; margin: 0 auto 2.2rem; text-align: center; }
-  .header-mono {
-    width: 56px; height: 56px;
-    object-fit: cover; border-radius: 50%;
+  .floral-garland {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
     margin: 0 auto 0.9rem;
-    box-shadow: 0 6px 16px rgba(18,40,30,0.2), 0 0 0 1px rgba(201,160,99,0.35);
+    pointer-events: none;
+    user-select: none;
+  }
+  .floral-spray {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Cabecera (sin borde inferior) ── */
+  .site-header {
+    max-width: 640px;
+    margin: 0 auto 2.4rem;
+    text-align: center;
+  }
+  .header-mono {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 0.65rem;
+    mix-blend-mode: multiply;
   }
   .eyebrow {
-    font-size: 0.68rem; font-weight: 600;
-    letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--gold-text);
-    margin-bottom: 0.6rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.45rem;
   }
   h1 {
     font-family: 'Cinzel', serif;
-    font-weight: 600;
-    font-size: 1.6rem;
-    color: var(--ink-deep);
+    font-weight: 500;
+    font-size: 1.95rem;
+    color: var(--emerald);
     letter-spacing: 0.03em;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.5rem;
   }
   .subtitle {
-    font-size: 0.86rem; color: var(--muted); line-height: 1.6;
-    display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    color: var(--body);
+    line-height: 1.5;
+    text-align: center;
   }
   .live-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--gold); flex: none;
-    box-shadow: 0 0 0 0 rgba(201, 160, 99, 0.6);
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    vertical-align: 0.08em;
+    margin-right: 0.45rem;
+    box-shadow: 0 0 0 0 rgba(197, 155, 87, 0.55);
     animation: livePulse 2.2s ease-out infinite;
   }
   @keyframes livePulse {
-    0%   { box-shadow: 0 0 0 0 rgba(201, 160, 99, 0.55); }
-    70%  { box-shadow: 0 0 0 6px rgba(201, 160, 99, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(201, 160, 99, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(197, 155, 87, 0.55); }
+    70%  { box-shadow: 0 0 0 6px rgba(197, 155, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(197, 155, 87, 0); }
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem 1.35rem;
+    margin-top: 1.35rem;
+  }
+  .btn-editorial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.55rem;
+    background: var(--emerald);
+    color: var(--gold-light);
+    border: 1px solid rgba(197, 155, 87, 0.65);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(22, 48, 36, 0.16);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-editorial--sm {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.62rem;
+  }
+  .btn-editorial:hover {
+    transform: translateY(-2px);
+    background: var(--emerald-deep);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(22, 48, 36, 0.24);
+  }
+  .btn-editorial svg {
+    display: block;
+    flex-shrink: 0;
+    transform: translateY(-0.04em);
   }
   .back-link {
     display: inline-block;
-    margin-top: 1.1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    color: var(--gold-text);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .back-link:hover { border-color: var(--gold-text); }
+  .back-link:hover { color: var(--gold-dark); border-color: var(--gold); }
+  .tab:focus-visible,
+  .btn-editorial:focus-visible,
+  .back-link:focus-visible,
+  .lightbox-close:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 3px;
+  }
 
   /* ── Tarjeta de bloqueo (antes de la boda) ── */
   .lock-card {
@@ -90,18 +181,70 @@
     max-width: 420px;
     margin: 2rem auto;
     background: var(--paper);
-    border-radius: 24px;
-    border: 1px solid rgba(201, 160, 99, 0.35);
-    box-shadow: 0 20px 50px rgba(18, 40, 30, 0.15);
-    padding: 2.8rem 2rem;
+    border-radius: 6px;
+    border: 1px solid rgba(197, 155, 87, 0.62);
+    box-shadow: 0 22px 50px rgba(16, 36, 27, 0.10);
+    padding: 3.4rem 3.2rem;
     text-align: center;
     overflow: hidden;
   }
-  .lock-eyebrow {
-    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold-text); margin-bottom: 0.8rem;
+  .lock-card::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1;
   }
-  .lock-card p:not(.lock-eyebrow) { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+  .lock-card > *:not(.floral-spray) { position: relative; z-index: 2; }
+  .lock-spray-tl {
+    top: -10px;
+    left: -14px;
+    width: 64px;
+    opacity: 0.52;
+  }
+  .lock-spray-br {
+    bottom: -10px;
+    right: -14px;
+    width: 64px;
+    transform: rotate(180deg);
+    opacity: 0.52;
+  }
+  .hairline-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 108px;
+    margin: 0 auto 1rem;
+  }
+  .hairline-ornament .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hairline-ornament .diamond {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .lock-eyebrow {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.65rem;
+  }
+  .lock-card p:not(.lock-eyebrow) {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.12rem;
+    color: var(--body);
+    line-height: 1.62;
+  }
 
   /* ── Pestañas Fotos / Vídeos ── */
   .gallery-app { max-width: 1100px; margin: 0 auto; }
@@ -109,44 +252,57 @@
     position: relative;
     display: flex;
     max-width: 320px;
-    margin: 0 auto 1.8rem;
-    background: var(--paper);
-    border: 1px solid rgba(201, 160, 99, 0.35);
+    margin: 0 auto 2rem;
+    background: var(--linen);
+    border: 1px solid var(--hairline);
     border-radius: 999px;
     padding: 4px;
-    box-shadow: 0 6px 16px rgba(18,40,30,0.08);
+    box-shadow: 0 6px 18px rgba(16, 36, 27, 0.06);
   }
   .tab {
     position: relative;
     z-index: 1;
     flex: 1;
-    display: flex; align-items: center; justify-content: center; gap: 0.35rem;
-    background: none; border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: none;
+    border: none;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--muted);
-    padding: 0.6rem 0.5rem;
+    padding: 0.62rem 0.5rem;
     border-radius: 999px;
     cursor: pointer;
     transition: color 0.25s ease;
   }
-  .tab.is-active { color: var(--ink-deep); }
+  .tab.is-active { color: var(--gold-light); }
   .tab-count {
-    font-size: 0.64rem; font-weight: 600;
-    padding: 0.06rem 0.4rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 0.08rem 0.42rem;
     border-radius: 999px;
-    background: rgba(18, 40, 30, 0.08);
-    color: var(--ink-soft);
+    background: rgba(22, 48, 36, 0.08);
+    color: var(--emerald);
   }
-  .tab.is-active .tab-count { background: rgba(255,255,255,0.35); color: var(--ink-deep); }
+  .tab.is-active .tab-count {
+    background: rgba(226, 200, 150, 0.22);
+    color: var(--gold-light);
+  }
   .tab-indicator {
-    position: absolute; top: 4px; left: 4px;
-    width: calc(50% - 4px); height: calc(100% - 8px);
-    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: var(--emerald);
     border-radius: 999px;
-    box-shadow: 0 6px 14px rgba(201, 160, 99, 0.4);
-    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 6px 14px rgba(16, 36, 27, 0.22);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 0;
   }
 
@@ -156,43 +312,62 @@
   /* ── Rejillas ── */
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     align-items: start;
-    gap: 0.9rem;
+    gap: 0.75rem;
   }
-  /* auto-fit (no auto-fill): con pocos vídeos, las tarjetas se estiran para
-     llenar el ancho disponible en vez de dejar columnas vacías a la derecha. */
+  @media (min-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 1rem;
+    }
+  }
   .gallery-grid.video-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
   .gallery-tile {
     position: relative;
     aspect-ratio: 1 / 1;
-    border-radius: 16px;
+    border-radius: 10px;
     overflow: hidden;
-    background: var(--paper);
-    border: 1px solid rgba(201, 160, 99, 0.3);
-    box-shadow: 0 10px 24px rgba(18, 40, 30, 0.10);
+    background: var(--linen);
+    border: 1px solid var(--hairline-soft);
+    box-shadow: 0 10px 24px rgba(16, 36, 27, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
-  .gallery-tile:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(18, 40, 30, 0.18); }
+  .gallery-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(16, 36, 27, 0.14);
+  }
   .gallery-tile img {
-    width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
     transition: transform 0.5s ease;
   }
-  .gallery-tile:hover img { transform: scale(1.07); }
+  .gallery-tile:hover img { transform: scale(1.06); }
 
   .video-tile { aspect-ratio: 16 / 9; }
-  .video-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--ink-deep); }
+  .video-tile video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: var(--emerald-deep);
+  }
 
   /* ── Esqueletos de carga ── */
   .skeleton-tile {
     aspect-ratio: 1 / 1;
-    border-radius: 16px;
-    background: linear-gradient(100deg, var(--mist) 28%, #fdfcf7 50%, var(--mist) 72%);
+    border-radius: 10px;
+    background: linear-gradient(100deg, var(--mist) 28%, var(--paper) 50%, var(--mist) 72%);
     background-size: 220% 100%;
     animation: shimmer 1.7s ease-in-out infinite;
   }
-  .skeleton-tile.video-skeleton { aspect-ratio: 16 / 10; }
+  .skeleton-tile.video-skeleton { aspect-ratio: 16 / 9; }
   @keyframes shimmer {
     0%   { background-position: 200% 0; }
     100% { background-position: -200% 0; }
@@ -201,25 +376,36 @@
   /* ── Estados vacío / error ── */
   .state-block { max-width: 420px; margin: 2.5rem auto; text-align: center; }
   .state-icon {
-    width: 46px; height: 46px; border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     margin: 0 auto 0.9rem;
-    background: rgba(201, 160, 99, 0.16);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold-text);
+    background: var(--linen);
+    border: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-dark);
   }
   .gallery-empty, .gallery-error {
-    font-size: 0.88rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.08rem;
     color: var(--muted);
     line-height: 1.6;
   }
-  .gallery-error { color: var(--gold-text); }
-  .gallery-error .state-icon { background: rgba(158, 119, 59, 0.14); }
+  .gallery-empty p, .gallery-error p { margin-bottom: 1.15rem; }
+  .gallery-error { color: var(--gold-dark); }
 
   /* ── Lightbox ── */
   .gallery-lightbox {
-    position: fixed; inset: 0;
-    background: rgba(12, 26, 20, 0.92);
-    display: flex; align-items: center; justify-content: center;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 36, 27, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 2rem;
     cursor: zoom-out;
     z-index: 1000;
@@ -228,23 +414,36 @@
   }
   .gallery-lightbox.is-open { opacity: 1; }
   .gallery-lightbox img {
-    max-width: 100%; max-height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-    transform: scale(0.94);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    transform: scale(0.95);
     transition: transform 0.25s ease;
     cursor: default;
   }
   .gallery-lightbox.is-open img { transform: scale(1); }
   .lightbox-close {
-    position: absolute; top: 1.1rem; right: 1.2rem;
-    width: 38px; height: 38px; border-radius: 50%;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #fbf9f4;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem; line-height: 1;
+    position: absolute;
+    top: 1.1rem;
+    right: 1.2rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(251, 248, 242, 0.12);
+    border: 1px solid rgba(226, 200, 150, 0.4);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    line-height: 1;
     cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .lightbox-close:hover {
+    background: rgba(251, 248, 242, 0.22);
+    border-color: var(--gold-light);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -259,19 +458,29 @@
       <img class="header-mono" src="img/monogram.png" alt="Monograma Gloria &amp; José">
       <p class="eyebrow">Gloria &amp; José · 31 Jul 2027</p>
       <h1>Nuestros Recuerdos</h1>
-      <p class="subtitle"><span class="live-dot" aria-hidden="true"></span>Fotos y vídeos que vais compartiendo hoy, en directo</p>
-      <a class="back-link" href="index.html?open=1">← Volver a la invitación</a>
+      <img class="floral-garland" src="img/floral-garland.png" alt="" aria-hidden="true">
+      <p class="subtitle" id="live-subtitle"><span class="live-dot" aria-hidden="true"></span>Fotos y vídeos que vais compartiendo hoy, en directo</p>
+      <div class="header-actions">
+        <a class="back-link" href="index.html?open=1">← Volver a la invitación</a>
+        <a class="btn-editorial btn-editorial--sm" id="header-upload-cta" href="subir.html">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          Subir fotos
+        </a>
+      </div>
     </header>
 
     <div class="lock-card" id="lock-card">
+      <img class="floral-spray lock-spray-tl" src="img/floral-spray.png" alt="" aria-hidden="true">
+      <img class="floral-spray lock-spray-br" src="img/floral-spray.png" alt="" aria-hidden="true">
       <p class="lock-eyebrow">Próximamente</p>
+      <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       <p>La galería se activará el día de la boda (31 de julio de 2027). ¡Vuelve entonces para ver las fotos y vídeos que vayáis compartiendo!</p>
     </div>
 
     <div class="gallery-app" id="gallery-app" hidden>
-      <div class="tabs" id="tabs">
-        <button class="tab is-active" type="button" data-tab="fotos" aria-selected="true">Fotos <span class="tab-count" id="count-fotos">0</span></button>
-        <button class="tab" type="button" data-tab="videos" aria-selected="false">Vídeos <span class="tab-count" id="count-videos">0</span></button>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Tipo de recuerdos">
+        <button class="tab is-active" type="button" role="tab" id="tab-fotos" aria-controls="panel-fotos" data-tab="fotos" aria-selected="true">Fotos <span class="tab-count" id="count-fotos">0</span></button>
+        <button class="tab" type="button" role="tab" id="tab-videos" aria-controls="panel-videos" data-tab="videos" aria-selected="false">Vídeos <span class="tab-count" id="count-videos">0</span></button>
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
       </div>
 
@@ -279,26 +488,34 @@
         <div class="state-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a1.6 1.6 0 0 0 1.4 2.4h16.4a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a1.6 1.6 0 0 0-2.8 0Z"/></svg>
         </div>
-        No se pudieron cargar las fotos, reintentando…
+        <p>No se pudieron cargar las fotos, reintentando…</p>
       </div>
 
-      <section class="tab-panel is-active" id="panel-fotos">
+      <section class="tab-panel is-active" id="panel-fotos" role="tabpanel" aria-labelledby="tab-fotos">
         <div class="gallery-grid" id="photo-grid"></div>
         <div class="state-block gallery-empty" id="photo-empty" hidden>
           <div class="state-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
           </div>
-          Aún no hay fotos… ¡sé el primero en compartir! <a class="back-link" href="index.html?open=1#recuerdos">Subir una foto</a>
+          <p>Aún no hay fotos… ¡sé el primero en compartir!</p>
+          <a class="btn-editorial" href="subir.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            Subir una foto
+          </a>
         </div>
       </section>
 
-      <section class="tab-panel" id="panel-videos" hidden>
+      <section class="tab-panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
         <div class="gallery-grid video-grid" id="video-grid"></div>
         <div class="state-block gallery-empty" id="video-empty" hidden>
           <div class="state-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 10.2 21 7v10l-4.5-3.2"/></svg>
           </div>
-          Aún no hay vídeos… ¡sé el primero en compartir! <a class="back-link" href="index.html?open=1#recuerdos">Subir un vídeo</a>
+          <p>Aún no hay vídeos… ¡sé el primero en compartir!</p>
+          <a class="btn-editorial" href="subir.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 10.2 21 7v10l-4.5-3.2"/></svg>
+            Subir un vídeo
+          </a>
         </div>
       </section>
     </div>
@@ -309,6 +526,8 @@
     const galleryActive = Date.now() >= new Date('2027-07-31T00:00:00').getTime();
     document.getElementById('lock-card').hidden = galleryActive;
     document.getElementById('gallery-app').hidden = !galleryActive;
+    document.getElementById('live-subtitle').hidden = !galleryActive;
+    document.getElementById('header-upload-cta').hidden = !galleryActive;
 
     if (galleryActive) {
       initGallery({

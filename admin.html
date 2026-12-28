@@ -4,336 +4,724 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Administrar Galería · Boda Gloria &amp; José</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<title>Panel de Administración · Boda Gloria &amp; José</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page:       #e8ece9;
-    --paper:      #f6f7f5;
-    --ink:        #2f4a63;
-    --ink-deep:   #1f3347;
-    --ink-soft:   #5c7893;
-    --gold:       #b4864c;
-    --gold-text:  #8a6636;
-    --charcoal:   #2b2a27;
-    --muted:      #6b7570;
-    --mist:       #dbe1de;
-    --danger:     #a6413a;
+    --paper:         #fbf8f2;
+    --linen:         #f4efe4;
+    --page:          #efe9dc;
+    --emerald:       #163024;
+    --emerald-deep:  #10241b;
+    --gold:          #c59b57;
+    --gold-light:    #e2c896;
+    --gold-dark:     #8f6a2e;
+    --ink:           #221e19;
+    --body:          #4a433a;
+    --muted:         #766d62;
+    --mist:          #e2dac8;
+    --hairline:      rgba(197, 155, 87, 0.40);
+    --hairline-soft: rgba(197, 155, 87, 0.22);
+    --danger:        #9b332d;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
   body {
-    font-family: 'Archivo', sans-serif;
-    background: var(--page);
-    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--page);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(197, 155, 87, 0.14) 0%, transparent 65%);
+    color: var(--ink);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
-    padding: 1.5rem;
+    padding: 1.8rem 1.25rem 3.5rem;
   }
-  button { touch-action: manipulation; }
+  button { touch-action: manipulation; font-family: inherit; }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 2px;
+  }
+
   h1 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Cinzel', serif;
     font-weight: 500;
-    font-size: 1.4rem;
-    color: var(--ink-deep);
-    margin-bottom: 0.3rem;
+    font-size: 1.55rem;
+    color: var(--emerald);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
   }
   .eyebrow {
-    font-size: 0.66rem; font-weight: 600;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--gold-text);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
     margin-bottom: 0.4rem;
   }
-  .head { max-width: 920px; margin: 0 auto 1.4rem; }
-  .status-line { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.3rem; }
+  .head { max-width: 960px; margin: 0 auto 1.3rem; }
+  .top-utility {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .head-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .head-mono {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    mix-blend-mode: multiply;
+  }
+  .head-copy { min-width: 0; }
+  .status-line {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.22rem;
+  }
+
+  /* ── Ornamento fino ── */
+  .hairline-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 108px;
+    margin: 0.55rem auto 0.9rem;
+  }
+  .hairline-ornament .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hairline-ornament .diamond {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
 
   /* ── Login ── */
   .login-card {
-    max-width: 360px; margin: 3rem auto;
-    background: var(--paper); border-radius: 18px;
-    border: 1px solid rgba(180,134,76,0.25);
-    box-shadow: 0 16px 36px rgba(31,51,71,0.12);
-    padding: 1.8rem;
+    position: relative;
+    max-width: 380px;
+    margin: 3.5rem auto;
+    background: var(--paper);
+    border-radius: 6px;
+    border: 1px solid rgba(197, 155, 87, 0.68);
+    box-shadow: 0 24px 56px rgba(16, 36, 27, 0.16);
+    padding: 2.4rem 1.9rem 2.1rem;
     text-align: center;
   }
-  .login-card p { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 1.2rem; line-height: 1.5; }
+  .login-card::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .login-card > * { position: relative; z-index: 1; }
+  .login-mono {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 0.7rem;
+    mix-blend-mode: multiply;
+  }
+  .login-card p.login-desc {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--body);
+    margin: 0 0 1.25rem;
+    line-height: 1.5;
+  }
   .login-card input {
-    width: 100%; padding: 0.7rem 0.8rem; margin-bottom: 0.7rem;
-    border: 1px solid var(--mist); border-radius: 10px;
-    font-family: 'Archivo', sans-serif; font-size: 1rem;
-    background: #fff; color: var(--charcoal);
-  }
-  .login-card input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
     width: 100%;
-    background: var(--ink-deep); color: #fff; border: none;
-    font-family: 'Archivo', sans-serif; font-size: 0.78rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 0.7rem 1rem; border-radius: 10px;
-    cursor: pointer;
+    padding: 0.72rem 0.9rem;
+    margin-bottom: 0.7rem;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    background: #fff;
+    color: var(--ink);
   }
-  .btn:hover, .btn:active { background: var(--ink); }
-  .btn:active { transform: scale(0.98); }
-  .login-error { color: var(--danger); font-size: 0.8rem; margin-top: 0.6rem; }
+  .login-card input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(22, 48, 36, 0.08); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    background: var(--emerald);
+    color: var(--gold-light);
+    border: 1px solid rgba(197, 155, 87, 0.65);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(22, 48, 36, 0.18);
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover:not(:disabled) { background: var(--emerald-deep); color: #fff; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .login-error { color: var(--danger); font-size: 0.78rem; margin-top: 0.75rem; }
 
-  /* ── Grid ── */
-  .toolbar {
-    max-width: 920px; margin: 0 auto 1rem;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  /* ── Tabbar sticky (sin border-bottom) ── */
+  .tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 960px;
+    margin: 0 auto 1.2rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(251, 248, 242, 0.90);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(16, 36, 27, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
     flex-wrap: wrap;
   }
-  .toolbar-left { display: flex; align-items: center; gap: 0.9rem; }
-  .select-toggle {
-    background: none; border: 1px solid rgba(180,134,76,0.4); border-radius: 8px;
-    font-family: 'Archivo', sans-serif; font-size: 0.72rem; font-weight: 600;
-    letter-spacing: 0.04em; color: var(--ink);
-    padding: 0.55rem 0.9rem; min-height: 2.4rem; cursor: pointer;
+  .tabs { display: flex; gap: 0.4rem; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--emerald);
+    padding: 0.55rem 0.95rem;
+    min-height: 2.3rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
-  .select-toggle:hover, .select-toggle:active { background: rgba(180,134,76,0.1); }
-  .select-toggle.is-active { background: var(--ink-deep); color: #fff; border-color: var(--ink-deep); }
+  .tab-btn:hover { background: rgba(197, 155, 87, 0.12); }
+  .tab-btn.is-active {
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-color: var(--emerald);
+  }
+  .tabbar-actions { display: flex; align-items: center; gap: 0.65rem; }
+  .icon-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: none;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.48rem 0.85rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--emerald);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .icon-action:hover:not(:disabled) { background: rgba(197, 155, 87, 0.14); border-color: var(--gold); }
+  .icon-action:disabled { opacity: 0.55; cursor: wait; }
+  .icon-action svg { display: block; flex-shrink: 0; transform: translateY(-0.03em); }
   .logout-link {
-    display: inline-flex; align-items: center;
-    padding: 0.5rem 0.2rem; min-height: 2.4rem;
-    font-size: 0.74rem; color: var(--gold-text); text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.15rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--gold-dark);
+    text-decoration: none;
     border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
-  .logout-link:hover, .logout-link:active { border-color: var(--gold-text); }
+  .logout-link:hover { color: var(--emerald); border-color: var(--gold); }
+
+  /* ── Toolbars y filtros ── */
+  .toolbar {
+    max-width: 960px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 0.9rem;
+    flex-wrap: wrap;
+  }
+  .toolbar-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; flex: 1 1 auto; }
+  .select-toggle {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--emerald);
+    padding: 0.55rem 0.95rem;
+    min-height: 2.3rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .select-toggle:hover { background: rgba(197, 155, 87, 0.12); }
+  .select-toggle.is-active { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
+
+  .search-input {
+    min-width: 190px;
+    flex: 1 1 200px;
+    max-width: 300px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .search-input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(22, 48, 36, 0.08); }
+
+  .filter-pills { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .filter-pill {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--body);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .filter-pill:hover { background: rgba(197, 155, 87, 0.12); }
+  .filter-pill.is-active {
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-color: var(--emerald);
+  }
+
+  /* ── Grid de galería ── */
   .grid {
-    max-width: 920px; margin: 0 auto 5.5rem;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.7rem;
+    max-width: 960px;
+    margin: 0 auto 5.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
   }
   .tile {
-    position: relative; border-radius: 12px; overflow: hidden;
-    aspect-ratio: 1; background: var(--mist);
-    border: 1px solid rgba(180,134,76,0.25);
-    box-shadow: 0 4px 10px rgba(31,51,71,0.1);
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--mist);
+    border: 1px solid var(--hairline-soft);
+    box-shadow: 0 8px 18px rgba(16, 36, 27, 0.09);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
+  body.select-mode .tile { cursor: pointer; }
   .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tile .del-btn {
-    position: absolute; top: 4px; right: 4px;
-    width: 34px; height: 34px; border-radius: 50%;
-    background: rgba(31,51,71,0.75); color: #fff; border: none;
-    font-size: 1rem; line-height: 1; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: background 0.15s ease, transform 0.15s ease;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(16, 36, 27, 0.78);
+    color: var(--paper);
+    border: 1px solid rgba(226, 200, 150, 0.4);
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, transform 0.15s ease;
   }
-  .tile .del-btn:hover, .tile .del-btn:active { background: var(--danger); transform: scale(1.06); }
+  .tile .del-btn:hover, .tile .del-btn:active { background: var(--danger); border-color: var(--danger); transform: scale(1.06); }
   .tile .del-btn:disabled { opacity: 0.5; cursor: wait; }
   .tile .select-box {
-    position: absolute; top: 4px; left: 4px;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: rgba(31,51,71,0.55); border: 2px solid rgba(255,255,255,0.85);
-    cursor: pointer; display: none;
-    align-items: center; justify-content: center;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(16, 36, 27, 0.58);
+    border: 2px solid rgba(251, 248, 242, 0.9);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
   }
   body.select-mode .tile .select-box { display: flex; }
   body.select-mode .tile .del-btn { display: none; }
   .tile.is-selected .select-box { background: var(--gold); border-color: var(--gold); }
   .tile.is-selected .select-box::after {
-    content: ''; width: 9px; height: 5px;
-    border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+    content: '';
+    width: 9px;
+    height: 5px;
+    border-left: 2px solid var(--emerald-deep);
+    border-bottom: 2px solid var(--emerald-deep);
     transform: rotate(-45deg) translateY(-1px);
   }
-  .tile.is-selected { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .tile.is-selected { outline: 2.5px solid var(--gold); outline-offset: 2px; }
   .tile.video-tile::after {
-    content: '▶'; position: absolute; bottom: 6px; left: 6px;
-    color: #fff; font-size: 0.7rem;
-    background: rgba(31,51,71,0.65); border-radius: 50%;
-    width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+    content: '▶';
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    color: var(--paper);
+    font-size: 0.65rem;
+    background: rgba(16, 36, 27, 0.72);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  body.select-mode .tile.video-tile::after { left: auto; right: 6px; bottom: 6px; top: auto; }
-  .empty-state { max-width: 920px; margin: 2rem auto; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  body.select-mode .tile.video-tile::after { left: auto; right: 6px; bottom: 6px; }
+  .empty-state {
+    max-width: 440px;
+    margin: 2.2rem auto;
+    padding: 2.2rem 1.8rem;
+    background: var(--paper);
+    border: 1px solid var(--hairline-soft);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(16, 36, 27, 0.04);
+    text-align: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.12rem;
+    line-height: 1.5;
+  }
 
   /* ── Bulk bar ── */
   .bulk-bar {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    background: var(--ink-deep); color: #fff;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: var(--emerald-deep);
+    color: var(--paper);
+    border-top: 1px solid rgba(197, 155, 87, 0.35);
     padding: 0.9rem 1.5rem calc(0.9rem + env(safe-area-inset-bottom));
-    display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
     flex-wrap: wrap;
-    box-shadow: 0 -6px 18px rgba(31,51,71,0.25);
+    box-shadow: 0 -8px 24px rgba(16, 36, 27, 0.25);
   }
-  .bulk-bar span { font-size: 0.85rem; }
+  .bulk-bar span { font-size: 0.8rem; color: var(--gold-light); font-weight: 500; }
   .bulk-bar button {
-    font-family: 'Archivo', sans-serif; font-size: 0.75rem; font-weight: 600;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    border-radius: 8px; padding: 0.65rem 1.1rem; min-height: 2.4rem; cursor: pointer; border: none;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 0.62rem 1.15rem;
+    min-height: 2.3rem;
+    cursor: pointer;
+    border: none;
   }
   .bulk-bar .bulk-delete-btn { background: var(--danger); color: #fff; }
-  .bulk-bar .bulk-delete-btn:hover, .bulk-bar .bulk-delete-btn:active { background: #8c352f; }
+  .bulk-bar .bulk-delete-btn:hover { background: #812823; }
   .bulk-bar .bulk-delete-btn:disabled { opacity: 0.5; cursor: wait; }
-  .bulk-bar .bulk-cancel-btn { background: rgba(255,255,255,0.15); color: #fff; }
-  .bulk-bar .bulk-cancel-btn:hover, .bulk-bar .bulk-cancel-btn:active { background: rgba(255,255,255,0.25); }
+  .bulk-bar .bulk-cancel-btn { background: rgba(251, 248, 242, 0.14); color: var(--paper); }
+  .bulk-bar .bulk-cancel-btn:hover { background: rgba(251, 248, 242, 0.24); }
 
-  /* ── Tabs ── */
-  .tabbar {
-    position: sticky; top: 0; z-index: 10;
-    max-width: 920px; margin: 0 auto 1.1rem;
-    background: var(--page);
-    padding: 0.6rem 0; margin-top: -0.6rem;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .tabs { display: flex; gap: 0.5rem; flex: 1 1 auto; min-width: 0; }
-  .tab-btn {
-    background: none; border: 1px solid rgba(180,134,76,0.35); border-radius: 8px;
-    font-family: 'Archivo', sans-serif; font-size: 0.74rem; font-weight: 600;
-    letter-spacing: 0.04em; color: var(--ink);
-    padding: 0.55rem 0.9rem; min-height: 2.4rem; cursor: pointer;
-  }
-  .tab-btn:hover, .tab-btn:active { background: rgba(180,134,76,0.1); }
-  .tab-btn.is-active { background: var(--ink-deep); color: #fff; border-color: var(--ink-deep); }
-
-  /* ── Data tables (RSVP / Alergias) ── */
+  /* ── Estadísticas y tarjetas (RSVP / Alergias) ── */
   .stat-row {
-    max-width: 920px; margin: 0 auto 1.2rem;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.7rem;
+    max-width: 960px;
+    margin: 0 auto 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
   }
   .stat-card {
-    background: var(--paper); border-radius: 12px;
-    border: 1px solid rgba(180,134,76,0.25);
-    box-shadow: 0 4px 10px rgba(31,51,71,0.07);
-    padding: 0.75rem 1rem;
+    background: var(--paper);
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    box-shadow: 0 6px 16px rgba(16, 36, 27, 0.05);
+    padding: 0.85rem 1rem;
   }
   .stat-card .stat-value {
-    font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.5rem;
-    color: var(--ink-deep); line-height: 1.1;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.9rem;
+    color: var(--emerald);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
   .stat-card .stat-label {
-    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--muted); margin-top: 0.2rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-top: 0.3rem;
   }
+
   .badge {
-    display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  .badge.is-yes { background: rgba(31,56,43,0.12); color: #1a382b; }
-  .badge.is-no { background: rgba(166,65,58,0.1); color: var(--danger); }
+  .badge.is-yes { background: rgba(22, 48, 36, 0.11); color: var(--emerald); }
+  .badge.is-no { background: rgba(155, 51, 45, 0.11); color: var(--danger); }
+
   .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .pill {
-    display: inline-block; background: rgba(180,134,76,0.14); color: var(--gold-text);
-    border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 600;
+    display: inline-block;
+    background: var(--linen);
+    color: var(--gold-dark);
+    border: 1px solid var(--hairline-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.62rem;
+    font-size: 0.66rem;
+    font-weight: 600;
     white-space: nowrap;
   }
 
-  /* ── Record cards (RSVP / Alergias) ── */
   .record-grid {
-    max-width: 920px; margin: 0 auto 2rem;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 0.8rem;
+    max-width: 960px;
+    margin: 0 auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 0.85rem;
   }
   .record-card {
-    background: var(--paper); border-radius: 14px;
-    border: 1px solid rgba(180,134,76,0.25);
-    box-shadow: 0 4px 10px rgba(31,51,71,0.08);
-    padding: 0.9rem 1rem;
-    display: flex; flex-direction: column; gap: 0.5rem;
+    background: var(--paper);
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    box-shadow: 0 6px 16px rgba(16, 36, 27, 0.06);
+    padding: 1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
   .record-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
-  .record-name { font-weight: 600; color: var(--ink-deep); font-size: 0.95rem; word-break: break-word; }
-  .record-meta { font-size: 0.74rem; color: var(--ink-soft); }
-  .record-body { font-size: 0.86rem; color: var(--charcoal); line-height: 1.45; }
-  .record-body .label { color: var(--muted); }
-  .record-actions { display: flex; gap: 0.5rem; margin-top: 0.2rem; }
-  .record-actions button {
-    flex: 1; font-family: 'Archivo', sans-serif; font-size: 0.74rem; font-weight: 600;
-    letter-spacing: 0.03em; border-radius: 8px; border: none; cursor: pointer;
-    padding: 0.55rem 0.7rem; min-height: 2.4rem;
+  .record-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    color: var(--emerald);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    word-break: break-word;
   }
-  .record-edit-btn { background: rgba(47,74,99,0.1); color: var(--ink-deep); }
-  .record-edit-btn:hover, .record-edit-btn:active { background: rgba(47,74,99,0.18); }
-  .record-delete-btn { background: rgba(166,65,58,0.1); color: var(--danger); }
-  .record-delete-btn:hover, .record-delete-btn:active { background: rgba(166,65,58,0.18); }
-  .record-save-btn { background: var(--ink-deep); color: #fff; }
-  .record-save-btn:hover, .record-save-btn:active { background: var(--ink); }
-  .record-cancel-btn { background: rgba(43,42,39,0.08); color: var(--charcoal); }
-  .record-cancel-btn:hover, .record-cancel-btn:active { background: rgba(43,42,39,0.14); }
+  .record-meta { font-size: 0.68rem; color: var(--muted); }
+  .record-body { font-size: 0.82rem; color: var(--body); line-height: 1.45; }
+  .record-body .label { color: var(--muted); }
+  .record-actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.35rem; }
+  .record-actions button {
+    flex: 1;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    padding: 0.55rem 0.7rem;
+    min-height: 2.3rem;
+    transition: background-color 0.2s ease;
+  }
+  .record-edit-btn { background: rgba(22, 48, 36, 0.09); color: var(--emerald); }
+  .record-edit-btn:hover { background: rgba(22, 48, 36, 0.16); }
+  .record-delete-btn { background: rgba(155, 51, 45, 0.10); color: var(--danger); }
+  .record-delete-btn:hover { background: rgba(155, 51, 45, 0.18); }
+  .record-save-btn { background: var(--emerald); color: var(--gold-light); }
+  .record-save-btn:hover { background: var(--emerald-deep); }
+  .record-cancel-btn { background: rgba(74, 67, 58, 0.10); color: var(--body); }
+  .record-cancel-btn:hover { background: rgba(74, 67, 58, 0.18); }
   .record-actions button:disabled { opacity: 0.55; cursor: wait; }
 
   .record-edit-form { display: flex; flex-direction: column; gap: 0.55rem; }
   .record-edit-form label {
-    display: flex; flex-direction: column; gap: 0.25rem;
-    font-size: 0.72rem; font-weight: 600; color: var(--muted);
-    letter-spacing: 0.02em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
   }
   .record-edit-form input[type="text"],
   .record-edit-form input[type="number"] {
-    font-family: 'Archivo', sans-serif; font-size: 1rem; color: var(--charcoal);
-    border: 1px solid var(--mist); border-radius: 8px;
-    padding: 0.6rem 0.65rem; background: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem;
+    background: #fff;
   }
-  .record-edit-form input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .record-edit-form input:focus { outline: none; border-color: var(--emerald); }
   .record-edit-form .check-row {
-    flex-direction: row; align-items: center; gap: 0.5rem;
-    font-size: 0.86rem; color: var(--charcoal); font-weight: 400;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
   }
-  .record-edit-form .check-row input { width: 1.1rem; height: 1.1rem; }
+  .record-edit-form .check-row input { width: 1.05rem; height: 1.05rem; accent-color: var(--emerald); }
 
-  @media (max-width: 480px) {
-    body { padding: 1rem; }
-    .record-grid { grid-template-columns: 1fr; gap: 0.7rem; margin-bottom: 1.4rem; }
-    .tabbar { margin: 0 -1rem 1rem; padding: 0.6rem 1rem; }
+  @media (max-width: 520px) {
+    body { padding: 1.1rem 0.95rem 3rem; }
+    .head-mono { width: 46px; height: 46px; }
+    h1 { font-size: 1.35rem; }
+    .tabbar { padding: 0.65rem 0.7rem; gap: 0.55rem; }
     .tabs { flex: 1 1 100%; }
-    .tab-btn { flex: 1; text-align: center; }
-    .logout-link { margin-left: auto; }
-    .stat-row { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
-    .stat-card { padding: 0.6rem 0.5rem; text-align: center; }
-    .stat-card .stat-value { font-size: 1.25rem; }
-    .stat-card .stat-label { font-size: 0.62rem; }
-    .eyebrow { font-size: 0.7rem; }
-    .record-meta { font-size: 0.78rem; }
+    .tab-btn { flex: 1; text-align: center; padding: 0.52rem 0.5rem; font-size: 0.62rem; }
+    .tabbar-actions { width: 100%; justify-content: center; }
+    .tabbar-actions .icon-action { width: 100%; justify-content: center; }
+    .stat-row { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .stat-card { padding: 0.65rem 0.45rem; text-align: center; }
+    .stat-card .stat-value { font-size: 1.5rem; }
+    .stat-card .stat-label { font-size: 0.56rem; letter-spacing: 0.08em; }
+    .record-grid { grid-template-columns: 1fr; }
+    .search-input { max-width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
 
-  <div class="login-card" id="login-card">
+  <form class="login-card" id="login-card" novalidate>
+    <img class="login-mono" src="img/monogram.png" alt="Monograma Gloria &amp; José">
     <p class="eyebrow">Acceso privado</p>
-    <h1>Administrar Galería</h1>
-    <p>Introduce las credenciales del panel para poder borrar fotos y vídeos.</p>
-    <input type="text" id="login-user" placeholder="Usuario" autocomplete="username">
-    <input type="password" id="login-pass" placeholder="Contraseña" autocomplete="current-password">
-    <button class="btn" id="login-btn" type="button">Entrar</button>
+    <h1>Panel de Boda</h1>
+    <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+    <p class="login-desc">Introduce las credenciales del panel para gestionar la galería, confirmaciones y alergias.</p>
+    <input type="text" id="login-user" placeholder="Usuario" autocomplete="username" required>
+    <input type="password" id="login-pass" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="btn" id="login-btn" type="submit">Entrar</button>
     <p class="login-error" id="login-error" hidden>Credenciales incorrectas.</p>
-  </div>
+    <a class="logout-link" href="index.html?open=1" style="margin-top:1.15rem;">← Volver a la invitación</a>
+  </form>
 
   <div id="admin-app" hidden>
-    <div class="head">
-      <p class="eyebrow">Gloria &amp; José · Panel</p>
-      <h1 id="panel-title">Administrar Galería</h1>
-      <p class="status-line" id="status-line">Cargando…</p>
-    </div>
+    <header class="head">
+      <div class="top-utility">
+        <a class="logout-link" href="index.html?open=1">← Volver a la invitación</a>
+        <a class="logout-link" id="logout-link" href="#">Cerrar sesión</a>
+      </div>
+      <div class="head-brand">
+        <img class="head-mono" src="img/monogram.png" alt="Monograma Gloria &amp; José">
+        <div class="head-copy">
+          <p class="eyebrow">Gloria &amp; José · Panel Privado</p>
+          <h1 id="panel-title">Galería</h1>
+          <p class="status-line" id="status-line">Cargando…</p>
+        </div>
+      </div>
+    </header>
 
     <div class="tabbar">
-      <div class="tabs" id="tabs" role="tablist">
-        <button class="tab-btn is-active" data-tab="galeria" type="button">Galería</button>
-        <button class="tab-btn" data-tab="rsvp" type="button">RSVP</button>
-        <button class="tab-btn" data-tab="alergias" type="button">Alergias</button>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Secciones del panel">
+        <button class="tab-btn is-active" data-tab="galeria" type="button" role="tab" aria-selected="true">Galería</button>
+        <button class="tab-btn" data-tab="rsvp" type="button" role="tab" aria-selected="false">RSVP</button>
+        <button class="tab-btn" data-tab="alergias" type="button" role="tab" aria-selected="false">Alergias</button>
       </div>
-      <a class="logout-link" id="logout-link" href="#">Cerrar sesión</a>
+      <div class="tabbar-actions">
+        <button class="icon-action" id="refresh-btn" type="button">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          Actualizar
+        </button>
+      </div>
     </div>
 
-    <div id="panel-galeria">
-      <div class="toolbar">
+    <div id="panel-galeria" role="tabpanel">
+      <div class="toolbar" id="gallery-toolbar" hidden>
         <div class="toolbar-left">
-          <button class="select-toggle" id="select-toggle" type="button">Seleccionar varios</button>
+          <button class="select-toggle" id="select-toggle" type="button" hidden>Seleccionar varios</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
       <p class="empty-state" id="empty-state" hidden>No hay fotos ni vídeos todavía.</p>
     </div>
 
-    <div id="panel-rsvp" hidden>
+    <div id="panel-rsvp" role="tabpanel" hidden>
       <div class="stat-row" id="rsvp-stats" hidden></div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" id="rsvp-search" type="search" placeholder="Buscar invitado o acompañante…">
+          <div class="filter-pills" id="rsvp-filters">
+            <button class="filter-pill is-active" data-filter="all" type="button">Todos</button>
+            <button class="filter-pill" data-filter="yes" type="button">Asisten</button>
+            <button class="filter-pill" data-filter="no" type="button">No asisten</button>
+          </div>
+        </div>
+        <button class="icon-action" id="rsvp-export-btn" type="button">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Exportar CSV
+        </button>
+      </div>
       <div class="record-grid" id="rsvp-grid"></div>
       <p class="empty-state" id="rsvp-empty" hidden></p>
     </div>
 
-    <div id="panel-alergias" hidden>
+    <div id="panel-alergias" role="tabpanel" hidden>
       <div class="stat-row" id="alergias-stats" hidden></div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" id="alergias-search" type="search" placeholder="Buscar persona, alergia o detalle…">
+        </div>
+        <button class="icon-action" id="alergias-export-btn" type="button">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Exportar CSV
+        </button>
+      </div>
       <div class="record-grid" id="alergias-grid"></div>
       <p class="empty-state" id="alergias-empty" hidden></p>
     </div>
@@ -346,28 +734,27 @@
   </div>
 
   <script>
-    // Listado: mismo webhook público que usa galeria.html (solo lectura).
+    // Proxy de solo lectura en n8n; solo lo consume admin.html (galeria.html llama directo a /list).
     const LIST_WEBHOOK_URL = 'https://n8n.ivangonzalez.cloud/webhook/boda-gj-galeria';
-    // Borrado: webhook nuevo, protegido con Basic Auth en n8n. Reenvía a
-    // media-service -> DELETE /items/:id.
+    // Borrado: webhook protegido con Basic Auth en n8n. Reenvía a media-service -> DELETE /items/:id.
     const DELETE_WEBHOOK_URL = 'https://n8n.ivangonzalez.cloud/webhook/boda-gj-borrar';
-    // RSVP + alergias: mismo panel, mismo login. El webhook GET devuelve JSON
-    // (no ya el dashboard HTML que generaba antes n8n directamente).
+    // RSVP + alergias: mismo panel, mismo login (GET devuelve JSON).
     const FORM_DATA_URL = 'https://n8n.ivangonzalez.cloud/webhook/boda-admin';
-    // Editar/borrar una fila: mismo webhook para ambas acciones, distinguidas
-    // por el campo "accion" ('editar' | 'borrar'); identifican la fila por
-    // "timestamp", que es la clave de cada entrada en el .jsonl.
+    // Editar/borrar una fila: mismo webhook para ambas acciones ("editar" | "borrar"), clave "timestamp".
     const RSVP_ADMIN_URL = 'https://n8n.ivangonzalez.cloud/webhook/boda-rsvp-admin';
     const ALERGIAS_ADMIN_URL = 'https://n8n.ivangonzalez.cloud/webhook/boda-alergias-admin';
     const AUTH_KEY = 'bodaAdminAuth';
 
     const loginCard = document.getElementById('login-card');
+    const loginBtn = document.getElementById('login-btn');
     const adminApp = document.getElementById('admin-app');
     const loginError = document.getElementById('login-error');
     const statusLine = document.getElementById('status-line');
     const panelTitle = document.getElementById('panel-title');
+    const refreshBtn = document.getElementById('refresh-btn');
     const grid = document.getElementById('grid');
     const emptyState = document.getElementById('empty-state');
+    const galleryToolbar = document.getElementById('gallery-toolbar');
     const selectToggle = document.getElementById('select-toggle');
     const bulkBar = document.getElementById('bulk-bar');
     const bulkCount = document.getElementById('bulk-count');
@@ -380,23 +767,36 @@
       alergias: document.getElementById('panel-alergias')
     };
     const panelTitles = {
-      galeria: 'Administrar Galería',
-      rsvp: 'Confirmaciones de asistencia',
-      alergias: 'Alergias e intolerancias'
+      galeria: 'Galería',
+      rsvp: 'Confirmaciones',
+      alergias: 'Alergias'
     };
     const rsvpGrid = document.getElementById('rsvp-grid');
     const rsvpEmpty = document.getElementById('rsvp-empty');
     const rsvpStats = document.getElementById('rsvp-stats');
+    const rsvpSearch = document.getElementById('rsvp-search');
+    const rsvpFilters = document.getElementById('rsvp-filters');
     const alergiasGrid = document.getElementById('alergias-grid');
     const alergiasEmpty = document.getElementById('alergias-empty');
     const alergiasStats = document.getElementById('alergias-stats');
-    let rsvpRows = [];
-    let alergiasRows = [];
+    const alergiasSearch = document.getElementById('alergias-search');
 
+    let activeTab = 'galeria';
+    let rsvpRows = [];
+    let rsvpFilter = 'all';
+    let rsvpLoadError = '';
+    let alergiasRows = [];
+    let alergiasLoadError = '';
     let selectMode = false;
     const selectedIds = new Set();
     let itemsById = new Map();
     let formDataLoaded = false;
+
+    function encodeBasicAuth(user, pass) {
+      const bytes = new TextEncoder().encode(`${user}:${pass}`);
+      const binary = Array.from(bytes, (b) => String.fromCharCode(b)).join('');
+      return 'Basic ' + btoa(binary);
+    }
 
     function uploadTimestamp(id) {
       const match = /^(\d+)_/.exec(id || '');
@@ -408,17 +808,6 @@
     }
 
     async function tryEnter(authHeader) {
-      // No hay forma de "validar" credenciales sin llamar a algo protegido;
-      // usamos el propio webhook de borrado con un id inexistente. El nodo
-      // Respond to Webhook de ese workflow no reenvía el código de estado
-      // de media-service, solo el cuerpo -- así que con credenciales
-      // correctas SIEMPRE responde 200, sin importar si media-service
-      // devolvió 404 (id inexistente) o 200 por debajo (confirmado contra
-      // producción). Con credenciales incorrectas, el propio gate de Basic
-      // Auth de n8n responde 401/403 antes de llegar a ningún nodo del
-      // workflow. Por eso solo un 2xx cuenta como login válido: aceptar
-      // "cualquier cosa que no sea 401/403" también aceptaría, por ejemplo,
-      // un 404 de n8n porque el workflow no está publicado, o un 5xx.
       try {
         const res = await fetch(DELETE_WEBHOOK_URL, {
           method: 'POST',
@@ -431,6 +820,18 @@
       }
     }
 
+    function updateGalleryStatus() {
+      const items = Array.from(itemsById.values());
+      const photoCount = items.filter((i) => i.mimeType && i.mimeType.startsWith('image/')).length;
+      const videoCount = items.filter((i) => i.mimeType && i.mimeType.startsWith('video/')).length;
+      const photoLabel = photoCount === 1 ? 'foto' : 'fotos';
+      const videoLabel = videoCount === 1 ? 'vídeo' : 'vídeos';
+      statusLine.textContent = `${photoCount} ${photoLabel} · ${videoCount} ${videoLabel}`;
+      const isEmpty = itemsById.size === 0;
+      galleryToolbar.hidden = isEmpty;
+      selectToggle.hidden = isEmpty;
+    }
+
     async function loadGrid() {
       statusLine.textContent = 'Cargando…';
       try {
@@ -439,7 +840,7 @@
         const items = await res.json();
         render(Array.isArray(items) ? items : []);
       } catch (err) {
-        statusLine.textContent = 'Error al cargar el listado. Reintenta recargando la página.';
+        statusLine.textContent = 'Error al cargar el listado. Pulsa «Actualizar» para reintentar.';
       }
     }
 
@@ -447,21 +848,17 @@
       const sorted = items.slice().sort((a, b) => uploadTimestamp(b.id) - uploadTimestamp(a.id));
       grid.innerHTML = '';
       emptyState.hidden = sorted.length > 0;
-      const photoCount = sorted.filter(i => i.mimeType && i.mimeType.startsWith('image/')).length;
-      const videoCount = sorted.filter(i => i.mimeType && i.mimeType.startsWith('video/')).length;
-      statusLine.textContent = `${photoCount} foto(s) · ${videoCount} vídeo(s)`;
 
       itemsById = new Map();
-      // Un borrado puede haber quitado items de la selección; purgamos los
-      // que ya no existan para no arrastrar ids fantasma en el contador.
       const liveIds = new Set(sorted.map((i) => i.id));
       Array.from(selectedIds).forEach((id) => { if (!liveIds.has(id)) selectedIds.delete(id); });
 
       sorted.forEach((item) => {
-        itemsById.set(item.id, item);
         const isVideo = item.mimeType && item.mimeType.startsWith('video/');
         const thumbUrl = isVideo ? item.posterUrl : item.gridUrl;
         if (!thumbUrl) return;
+
+        itemsById.set(item.id, item);
 
         const tile = document.createElement('div');
         tile.className = isVideo ? 'tile video-tile' : 'tile';
@@ -489,13 +886,16 @@
         delBtn.addEventListener('click', () => handleDelete(item, tile, delBtn));
         tile.appendChild(delBtn);
 
+        // Permite tocar cualquier zona de la miniatura en modo selección múltiple
         tile.addEventListener('click', (e) => {
-          if (selectMode && e.target === tile) toggleSelect(item.id, tile);
+          if (selectMode && !e.target.closest('button')) toggleSelect(item.id, tile);
         });
 
         grid.appendChild(tile);
       });
 
+      emptyState.hidden = itemsById.size > 0;
+      updateGalleryStatus();
       updateBulkBar();
     }
 
@@ -515,6 +915,25 @@
 
     function statCard(value, label) {
       return `<div class="stat-card"><div class="stat-value">${escapeHtml(value)}</div><div class="stat-label">${escapeHtml(label)}</div></div>`;
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const escapeCell = (val) => {
+        const s = String(val ?? '');
+        return /[",\r\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [headers.map(escapeCell).join(',')];
+      rows.forEach((r) => lines.push(r.map(escapeCell).join(',')));
+      const csv = '\uFEFF' + lines.join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     async function postAdminAction(url, body) {
@@ -545,9 +964,10 @@
     }
 
     function rsvpViewHtml(entry) {
-      const acompText = entry.asiste
-        ? `<span class="label">Acompañantes:</span> ${escapeHtml(entry.acompanantes ?? 0)}` +
-          ((entry.nombres_acompanantes || []).length ? ` · ${escapeHtml((entry.nombres_acompanantes || []).join(', '))}` : '')
+      const bodyHtml = entry.asiste
+        ? `<div class="record-body"><span class="label">Acompañantes:</span> ${escapeHtml(entry.acompanantes ?? 0)}` +
+          ((entry.nombres_acompanantes || []).length ? ` · ${escapeHtml((entry.nombres_acompanantes || []).join(', '))}` : '') +
+          `</div>`
         : '';
       return `
         <div class="record-head">
@@ -555,7 +975,7 @@
           ${entry.asiste ? '<span class="badge is-yes">Sí asiste</span>' : '<span class="badge is-no">No asiste</span>'}
         </div>
         <div class="record-meta">${formatFecha(entry.timestamp)}</div>
-        <div class="record-body">${acompText}</div>
+        ${bodyHtml}
         <div class="record-actions">
           <button class="record-edit-btn" type="button">Editar</button>
           <button class="record-delete-btn" type="button">Borrar</button>
@@ -577,10 +997,10 @@
           <label class="check-row">
             <input type="checkbox" class="f-asiste" ${entry.asiste ? 'checked' : ''}> Asiste
           </label>
-          <label>Acompañantes
+          <label class="f-acomp-wrap">Acompañantes
             <input type="number" min="0" class="f-acomp" value="${escapeHtml(entry.acompanantes ?? 0)}">
           </label>
-          <label>Nombres acompañantes (separados por coma)
+          <label class="f-nombres-wrap">Nombres acompañantes (separados por coma)
             <input type="text" class="f-nombres-acomp" value="${escapeHtml((entry.nombres_acompanantes || []).join(', '))}">
           </label>
         </div>
@@ -588,6 +1008,15 @@
           <button class="record-save-btn" type="button">Guardar</button>
           <button class="record-cancel-btn" type="button">Cancelar</button>
         </div>`;
+      const asisteCheck = card.querySelector('.f-asiste');
+      const acompWrap = card.querySelector('.f-acomp-wrap');
+      const nombresWrap = card.querySelector('.f-nombres-wrap');
+      const syncCompanions = () => {
+        acompWrap.hidden = !asisteCheck.checked;
+        nombresWrap.hidden = !asisteCheck.checked;
+      };
+      asisteCheck.addEventListener('change', syncCompanions);
+      syncCompanions();
       card.querySelector('.record-cancel-btn').addEventListener('click', () => renderRsvpCard(card, entry));
       card.querySelector('.record-save-btn').addEventListener('click', () => handleRsvpSave(card, entry));
     }
@@ -609,7 +1038,7 @@
       try {
         await postAdminAction(RSVP_ADMIN_URL, body);
         Object.assign(entry, body);
-        renderRsvpCard(card, entry);
+        applyRsvpView();
         renderRsvpStats();
       } catch (err) {
         alert('No se pudo guardar. Comprueba la conexión e inténtalo de nuevo.');
@@ -623,26 +1052,42 @@
       try {
         await postAdminAction(RSVP_ADMIN_URL, { timestamp: entry.timestamp, accion: 'borrar' });
         rsvpRows = rsvpRows.filter((r) => r.timestamp !== entry.timestamp);
-        card.remove();
+        applyRsvpView();
         renderRsvpStats();
-        rsvpEmpty.hidden = rsvpRows.length > 0;
       } catch (err) {
         alert('No se pudo borrar. Comprueba la conexión e inténtalo de nuevo.');
         card.querySelector('.record-delete-btn').disabled = false;
       }
     }
 
-    function renderRsvp(rows, error) {
-      rsvpRows = byRecentFirst(rows);
+    function applyRsvpView() {
+      const q = (rsvpSearch.value || '').trim().toLowerCase();
+      const filtered = rsvpRows.filter((r) => {
+        if (rsvpFilter === 'yes' && !r.asiste) return false;
+        if (rsvpFilter === 'no' && r.asiste) return false;
+        if (!q) return true;
+        const hay = [r.nombre || '', ...(r.nombres_acompanantes || [])].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
       rsvpGrid.innerHTML = '';
-      rsvpRows.forEach((entry) => {
+      filtered.forEach((entry) => {
         const card = document.createElement('div');
         card.className = 'record-card';
         renderRsvpCard(card, entry);
         rsvpGrid.appendChild(card);
       });
-      rsvpEmpty.hidden = rows.length > 0;
-      rsvpEmpty.textContent = error ? `No se pudo leer las confirmaciones (${error}).` : 'Sin confirmaciones todavía.';
+      rsvpEmpty.hidden = filtered.length > 0;
+      if (rsvpRows.length === 0) {
+        rsvpEmpty.textContent = rsvpLoadError ? `No se pudo leer las confirmaciones (${rsvpLoadError}).` : 'Sin confirmaciones todavía.';
+      } else {
+        rsvpEmpty.textContent = 'Ninguna confirmación coincide con el filtro actual.';
+      }
+    }
+
+    function renderRsvp(rows, error) {
+      rsvpRows = byRecentFirst(rows);
+      rsvpLoadError = error || '';
+      applyRsvpView();
       renderRsvpStats();
     }
 
@@ -654,7 +1099,7 @@
         <div class="record-meta">${formatFecha(entry.timestamp)}</div>
         <div class="record-body">
           <div class="pill-row">${(entry.tipos || []).map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join('')}</div>
-          ${entry.detalle ? `<div style="margin-top:0.4rem">${escapeHtml(entry.detalle)}</div>` : ''}
+          ${entry.detalle ? `<div style="margin-top:0.45rem">${escapeHtml(entry.detalle)}</div>` : ''}
         </div>
         <div class="record-actions">
           <button class="record-edit-btn" type="button">Editar</button>
@@ -702,7 +1147,7 @@
       try {
         await postAdminAction(ALERGIAS_ADMIN_URL, body);
         Object.assign(entry, body);
-        renderAlergiaCard(card, entry);
+        applyAlergiasView();
       } catch (err) {
         alert('No se pudo guardar. Comprueba la conexión e inténtalo de nuevo.');
         saveBtn.disabled = false;
@@ -715,31 +1160,45 @@
       try {
         await postAdminAction(ALERGIAS_ADMIN_URL, { timestamp: entry.timestamp, accion: 'borrar' });
         alergiasRows = alergiasRows.filter((a) => a.timestamp !== entry.timestamp);
-        card.remove();
+        applyAlergiasView();
         renderAlergiasStats();
-        alergiasEmpty.hidden = alergiasRows.length > 0;
       } catch (err) {
         alert('No se pudo borrar. Comprueba la conexión e inténtalo de nuevo.');
         card.querySelector('.record-delete-btn').disabled = false;
       }
     }
 
-    function renderAlergias(rows, error) {
-      alergiasRows = byRecentFirst(rows);
+    function applyAlergiasView() {
+      const q = (alergiasSearch.value || '').trim().toLowerCase();
+      const filtered = alergiasRows.filter((a) => {
+        if (!q) return true;
+        const hay = [a.nombre_persona || '', ...(a.tipos || []), a.detalle || ''].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
       alergiasGrid.innerHTML = '';
-      alergiasRows.forEach((entry) => {
+      filtered.forEach((entry) => {
         const card = document.createElement('div');
         card.className = 'record-card';
         renderAlergiaCard(card, entry);
         alergiasGrid.appendChild(card);
       });
-      alergiasEmpty.hidden = rows.length > 0;
-      alergiasEmpty.textContent = error ? `No se pudo leer los avisos (${error}).` : 'Sin avisos todavía.';
+      alergiasEmpty.hidden = filtered.length > 0;
+      if (alergiasRows.length === 0) {
+        alergiasEmpty.textContent = alergiasLoadError ? `No se pudo leer los avisos (${alergiasLoadError}).` : 'Sin avisos todavía.';
+      } else {
+        alergiasEmpty.textContent = 'Ningún aviso coincide con la búsqueda.';
+      }
+    }
+
+    function renderAlergias(rows, error) {
+      alergiasRows = byRecentFirst(rows);
+      alergiasLoadError = error || '';
+      applyAlergiasView();
       renderAlergiasStats();
     }
 
-    async function loadFormData() {
-      if (formDataLoaded) return;
+    async function loadFormData(force = false) {
+      if (formDataLoaded && !force) return;
       try {
         const res = await fetch(FORM_DATA_URL, {
           headers: { Authorization: getAuthHeader() },
@@ -752,15 +1211,21 @@
         formDataLoaded = true;
       } catch (err) {
         rsvpEmpty.hidden = false;
-        rsvpEmpty.textContent = 'Error al cargar. Reintenta recargando la página.';
+        rsvpEmpty.textContent = 'Error al cargar. Pulsa «Actualizar» para reintentar.';
         alergiasEmpty.hidden = false;
-        alergiasEmpty.textContent = 'Error al cargar. Reintenta recargando la página.';
+        alergiasEmpty.textContent = 'Error al cargar. Pulsa «Actualizar» para reintentar.';
       }
     }
 
     function setActiveTab(tab) {
+      activeTab = tab;
+      if (tab !== 'galeria' && selectMode) setSelectMode(false);
       Object.keys(panels).forEach((key) => { panels[key].hidden = key !== tab; });
-      tabs.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.tab === tab));
+      tabs.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
       panelTitle.textContent = panelTitles[tab];
       statusLine.hidden = tab !== 'galeria';
       if (tab !== 'galeria') loadFormData();
@@ -769,6 +1234,50 @@
     tabs.addEventListener('click', (e) => {
       const btn = e.target.closest('.tab-btn');
       if (btn) setActiveTab(btn.dataset.tab);
+    });
+
+    refreshBtn.addEventListener('click', async () => {
+      refreshBtn.disabled = true;
+      try {
+        if (activeTab === 'galeria') await loadGrid();
+        else await loadFormData(true);
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    });
+
+    rsvpSearch.addEventListener('input', applyRsvpView);
+    alergiasSearch.addEventListener('input', applyAlergiasView);
+
+    rsvpFilters.addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      rsvpFilter = pill.dataset.filter;
+      rsvpFilters.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('is-active', p === pill));
+      applyRsvpView();
+    });
+
+    document.getElementById('rsvp-export-btn').addEventListener('click', () => {
+      if (!rsvpRows.length) return;
+      const rows = rsvpRows.map((r) => [
+        r.nombre || '',
+        r.asiste ? 'Sí' : 'No',
+        r.asiste ? (r.acompanantes ?? 0) : 0,
+        r.asiste ? (r.nombres_acompanantes || []).join(', ') : '',
+        formatFecha(r.timestamp)
+      ]);
+      downloadCsv('boda-rsvp.csv', ['Nombre', 'Asiste', 'Acompañantes', 'Nombres acompañantes', 'Fecha'], rows);
+    });
+
+    document.getElementById('alergias-export-btn').addEventListener('click', () => {
+      if (!alergiasRows.length) return;
+      const rows = alergiasRows.map((a) => [
+        a.nombre_persona || '',
+        (a.tipos || []).join(', '),
+        a.detalle || '',
+        formatFecha(a.timestamp)
+      ]);
+      downloadCsv('boda-alergias.csv', ['Persona', 'Tipos', 'Detalle', 'Fecha'], rows);
     });
 
     function setSelectMode(on) {
@@ -819,6 +1328,7 @@
         await deleteById(item.id);
         tile.remove();
         itemsById.delete(item.id);
+        updateGalleryStatus();
         if (!grid.children.length) emptyState.hidden = false;
       } catch (err) {
         alert('No se pudo borrar. Comprueba la conexión e inténtalo de nuevo.');
@@ -837,8 +1347,6 @@
       bulkDeleteBtn.disabled = true;
       let okCount = 0;
       let failCount = 0;
-      // Secuencial a propósito: no bombardear el webhook con N borrados en
-      // paralelo durante el día de la boda, con posibles subidas a la vez.
       for (let i = 0; i < ids.length; i++) {
         const id = ids[i];
         bulkCount.textContent = `Borrando ${i + 1}/${ids.length}…`;
@@ -854,6 +1362,7 @@
         }
       }
       bulkDeleteBtn.disabled = false;
+      updateGalleryStatus();
       if (!grid.children.length) emptyState.hidden = false;
       if (failCount > 0) {
         alert(`${okCount} borrado(s), ${failCount} con error. Reintenta con los que queden seleccionados.`);
@@ -867,25 +1376,27 @@
       loadGrid();
     }
 
-    document.getElementById('login-btn').addEventListener('click', async () => {
+    loginCard.addEventListener('submit', async (e) => {
+      e.preventDefault();
       const user = document.getElementById('login-user').value.trim();
       const pass = document.getElementById('login-pass').value;
       if (!user || !pass) return;
-      const authHeader = 'Basic ' + btoa(`${user}:${pass}`);
+      const authHeader = encodeBasicAuth(user, pass);
       loginError.hidden = true;
-      document.getElementById('login-btn').textContent = 'Comprobando…';
-      const ok = await tryEnter(authHeader);
-      document.getElementById('login-btn').textContent = 'Entrar';
-      if (ok) {
-        sessionStorage.setItem(AUTH_KEY, authHeader);
-        enterApp();
-      } else {
-        loginError.hidden = false;
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Comprobando…';
+      try {
+        const ok = await tryEnter(authHeader);
+        if (ok) {
+          sessionStorage.setItem(AUTH_KEY, authHeader);
+          enterApp();
+        } else {
+          loginError.hidden = false;
+        }
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Entrar';
       }
-    });
-
-    document.getElementById('login-pass').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') document.getElementById('login-btn').click();
     });
 
     selectToggle.addEventListener('click', () => setSelectMode(!selectMode));

@@ -134,6 +134,11 @@ function initGallery({ photoGridId, videoGridId, photoEmptyId, videoEmptyId, err
       render(Array.isArray(items) ? items : []);
       if (errorState) errorState.hidden = true;
     } catch (err) {
+      if (!firstLoadDone) {
+        clearSkeletons(photoGrid);
+        clearSkeletons(videoGrid);
+        firstLoadDone = true;
+      }
       if (errorState) errorState.hidden = false;
     }
   }
