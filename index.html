@@ -392,7 +392,6 @@
     width: 100%;
     min-height: 396px;
     border-radius: 6px;
-    transform-style: preserve-3d;
     --rx: 0deg;
     --ry: 0deg;
     transform: rotateX(var(--rx)) rotateY(var(--ry));
@@ -424,7 +423,6 @@
       linear-gradient(180deg, #10241b 0%, #163024 100%);
     border: 1px solid rgba(197, 155, 87, 0.45);
     box-shadow: 0 34px 76px rgba(0, 0, 0, 0.50), 0 10px 26px rgba(0, 0, 0, 0.28);
-    transform: translateZ(-2px);
     z-index: 1;
   }
 
@@ -441,8 +439,8 @@
     padding: 1.55rem 1.2rem 1.2rem;
     text-align: center;
     box-shadow: 0 10px 28px rgba(10, 24, 18, 0.22);
-    transform: translate3d(0, 18px, -0.5px) scale(0.96);
-    opacity: 0.92;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+    opacity: 1;
     z-index: 2;
     display: flex;
     flex-direction: column;
@@ -501,11 +499,11 @@
     margin-top: 0.55rem;
   }
   .envelope-card.opening .envelope-letter {
-    animation: letterRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
+    animation: letterRise 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
   }
   @keyframes letterRise {
-    0%   { transform: translate3d(0, 18px, -0.5px) scale(0.96); opacity: 0.96; box-shadow: 0 10px 28px rgba(10, 24, 18, 0.22); }
-    100% { transform: translate3d(0, -56%, -0.5px) scale(1.03); opacity: 1; box-shadow: 0 28px 60px rgba(10, 24, 18, 0.36); }
+    0%   { transform: translate3d(0, 18px, 0) scale(0.96); opacity: 1; box-shadow: 0 10px 28px rgba(10, 24, 18, 0.22); }
+    100% { transform: translate3d(0, -56%, 0) scale(1); opacity: 1; box-shadow: 0 28px 60px rgba(10, 24, 18, 0.36); }
   }
 
   /* 3. Bolsillo frontal con boca en V y pliegues sutiles de papel */
@@ -520,9 +518,7 @@
     padding: 174px 1.8rem 1.85rem;
     text-align: center;
     clip-path: polygon(0 0, 50% 114px, 100% 0, 100% 100%, 0 100%);
-    transform: translateZ(1px);
     z-index: 3;
-    overflow: hidden;
   }
   .envelope-front::before {
     content: '';
@@ -678,7 +674,7 @@
     height: 120px;
     transform-origin: top center;
     transform-style: preserve-3d;
-    transform: translateZ(2px) rotateX(0deg);
+    transform: perspective(1100px) rotateX(0deg);
     z-index: 5;
     pointer-events: none;
   }
@@ -712,10 +708,10 @@
     animation: flapLift 0.72s cubic-bezier(0.5, 0, 0.15, 1) 0.14s forwards;
   }
   @keyframes flapLift {
-    0%   { transform: translateZ(2px) rotateX(0deg); z-index: 5; }
-    49%  { transform: translateZ(2px) rotateX(-89deg); z-index: 5; }
-    50%  { transform: translateZ(-1.5px) rotateX(-91deg); z-index: 0; }
-    100% { transform: translateZ(-1.5px) rotateX(-176deg); z-index: 0; }
+    0%   { transform: perspective(1100px) rotateX(0deg); z-index: 5; }
+    49%  { transform: perspective(1100px) rotateX(-89deg); z-index: 5; }
+    50%  { transform: perspective(1100px) rotateX(-91deg); z-index: 0; }
+    100% { transform: perspective(1100px) rotateX(-180deg); z-index: 0; }
   }
 
   /* 5. Sello de lacre clicable con pulso dorado sutil */
@@ -723,7 +719,7 @@
     position: absolute;
     top: 76px;
     left: 50%;
-    transform: translateX(-50%) translateZ(3px);
+    transform: translateX(-50%);
     width: 82px;
     height: 82px;
     border-radius: 50%;
@@ -753,7 +749,7 @@
     100% { transform: scale(1.16); opacity: 0; }
   }
   .env-seal:hover {
-    transform: translateX(-50%) translateZ(3px) scale(1.05);
+    transform: translateX(-50%) scale(1.05);
     box-shadow: 0 12px 28px rgba(16, 36, 27, 0.28), inset 0 0 0 3px var(--linen);
   }
   .env-seal:focus-visible {
@@ -774,9 +770,9 @@
   }
   .envelope-card.opening .env-seal::after { animation: none; opacity: 0; }
   @keyframes sealUnseal {
-    0%   { transform: translateX(-50%) translateZ(3px) scale(1); opacity: 1; }
-    35%  { transform: translateX(-50%) translateZ(3px) scale(0.90); opacity: 1; }
-    100% { transform: translateX(-50%) translateZ(3px) translateY(-16px) scale(0.72); opacity: 0; }
+    0%   { transform: translateX(-50%) scale(1); opacity: 1; }
+    35%  { transform: translateX(-50%) scale(0.90); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-16px) scale(0.72); opacity: 0; }
   }
 
   .gate-kicker {
@@ -2087,7 +2083,7 @@
 
     <div class="envelope-letter" aria-hidden="true">
       <img class="letter-mono" src="img/monogram.png" alt="">
-      <p class="letter-kicker">Nuestra Boda · Sevilla</p>
+      <p class="letter-kicker">Celebra con nosotros</p>
       <p class="letter-names">Gloria <span class="amp">&amp;</span> José</p>
       <div class="hairline-ornament"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
       <p class="letter-date">31 · Julio · 2027</p>
@@ -2106,7 +2102,7 @@
         <img class="floral-spray envelope-spray-right" src="img/floral-spray.png" alt="">
       </div>
       <div class="envelope-front-content">
-        <p class="gate-kicker">Con mucha ilusión</p>
+        <p class="gate-kicker">Nos casamos</p>
         <p class="gate-names">Gloria <span class="amp">&amp;</span> José</p>
         <p class="gate-sub">31 de julio de 2027 · Sevilla</p>
         <div class="hairline-ornament" style="margin-bottom:1.35rem;"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
